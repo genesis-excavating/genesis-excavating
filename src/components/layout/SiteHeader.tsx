@@ -42,7 +42,7 @@ export function SiteHeader() {
   const setMobileOpen = (mobile: boolean) =>
     setNav({ path: pathname, menu: null, mobile });
 
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const closeAll = () =>
@@ -53,7 +53,7 @@ export function SiteHeader() {
     }
     function onClick(e: MouseEvent) {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setNav((n) => ({ ...n, menu: null }));
+        closeAll();
       }
     }
     document.addEventListener("keydown", onKey);
@@ -74,11 +74,11 @@ export function SiteHeader() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-soil-deep text-chalk">
-      <div
-        ref={navRef}
-        className="mx-auto flex max-w-[1280px] items-center gap-6 px-6 py-4 md:px-12"
-      >
+    <header
+      ref={navRef}
+      className="sticky top-0 z-50 bg-soil-deep text-chalk"
+    >
+      <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-6 py-4 md:px-12">
         <Link href="/" className="shrink-0" aria-label="Genesis Excavation and Demolition, home">
           <Logo surface="dark" className="hidden h-14 w-auto sm:block md:h-16" />
           <LogoMark surface="dark" className="h-9 w-auto sm:hidden" title="Genesis" />
@@ -190,7 +190,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <nav
           id="mobile-nav"
-          className="border-t border-chalk/15 bg-soil-deep px-6 pb-8 lg:hidden"
+          className="max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain border-t border-chalk/15 bg-soil-deep px-6 pb-8 lg:hidden"
         >
           <p className="type-figure mt-6 text-xs text-aggregate">SERVICES</p>
           {services.map((s) => (
