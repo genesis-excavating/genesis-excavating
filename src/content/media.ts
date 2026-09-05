@@ -50,7 +50,7 @@ export const media = {
   },
   demolition: {
     src: demolitionRubble,
-    alt: "An excavator working over a heap of rubble behind site hoarding.",
+    alt: "An excavator bucket poised over a pile of broken concrete behind site fencing.",
     credit: {
       license: "CC0 1.0",
       source: "https://commons.wikimedia.org/w/index.php?curid=126216115",
