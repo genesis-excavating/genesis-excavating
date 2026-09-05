@@ -1,34 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Genesis Excavation & Demolition — marketing site
 
-## Getting Started
+Static marketing site for an excavation and demolition contractor working the
+I-5 corridor from Olympia to Everett, out of a yard at 8445 1st Ave S, Seattle.
 
-First, run the development server:
+Its one job is to get the phone to ring. No backend, no CMS, no database.
+
+**Stack:** Next.js 16 (App Router) · TypeScript · Tailwind v4 · deployed on Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # all 21 routes prerender static
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-## Learn More
+```
+src/content/     All copy. Nothing is hardcoded in components.
+  company.ts       NAP — name, address, phone. Single source of truth.
+  services.ts      The five services.
+  cities.ts        The four city pages, incl. neighbourhood detail.
+  home.ts          Home page copy.
+  media.ts         Photo registry with provenance.
+src/components/
+  strata/          Stratum, the banded section primitive.
+  media/           Logo, SitePhoto, CorridorDiagram.
+  layout/          Header, footer, sticky mobile call bar.
+  ui/              Button, PhoneLink, BidForm.
+src/app/         Routes.
+```
 
-To learn more about Next.js, take a look at the following resources:
+Design rules — palette, orange discipline, type, the cut-edge geometry — are in
+`CLAUDE.md`. Read that before changing anything visual.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`/styleguide` is an internal reference page showing the palette, type scale and
+logo treatments. It is disallowed in `robots.ts` and absent from the sitemap.
+Delete it whenever you like.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Two things to set up before launch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**1. The bid form is not connected.** It needs a free Web3Forms key:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Go to https://web3forms.com and enter `stan@genesisexcavating.com`.
+2. Copy the access key into Vercel as `NEXT_PUBLIC_WEB3FORMS_KEY`
+   (and into a local `.env.local` — see `.env.example`).
+
+Until that is set, `/contact` shows the phone number and email instead of a
+submit button. That is deliberate: a form that silently fails to deliver is
+worse than no form.
+
+**2. Claim the Google Business Profile** at 8445 1st Ave S. For a new
+contractor this will do more in the first six months than anything on this
+site. The NAP in `src/content/company.ts` must match the profile exactly.
+
+---
+
+## The photographs are placeholders
+
+Every image in `public/images/` is a CC0 or Public Domain Mark stock photo
+standing in until Stan supplies his own. Sources are recorded in
+`src/content/media.ts`.
+
+**None of them are Genesis's machines, crews or jobsites, and nothing on the
+site presents them as such.** That is also why there is no `/projects` page and
+no "selected work" section — stock cannot stand in for a portfolio without
+making a false claim.
+
+To swap one in: drop the real photo into `public/images/` under the same
+filename, update `alt` to describe the actual site, and delete that entry's
+`credit`. No component changes needed. Each entry has a `wanted` field
+describing the shot it should become.
+
+Shots worth getting, in priority order:
+
+1. **Hero** — a wide shot of a machine mid-swing, dust or mud in the air.
+2. The fleet, shot low and close so the machine fills the frame.
+3. A finished pad or a completed dig, from the spoil pile.
+4. An open trench with pipe bedded, before backfill.
+5. A headshot of Stan, outdoors in shade. A phone camera is fine.
+6. Before/after pairs from the same angle, once there are jobs to show.
+
+An hour on one jobsite with a phone solves most of this, and it is the single
+biggest quality difference available to the site.
+
+---
+
+## Still needed from Stan
+
+- The photographs above.
+- The Web3Forms key, or where bid requests should be emailed.
+- **Confirm the five services are all work he actually performs.** Cut any he
+  does not — a GC calling about work he can't do wastes both their time.
+- Sign-off on the four city pages. The neighbourhood notes are written from
+  general local knowledge and should read as true to someone who works there.
+- Operating hours, if he wants them published. `company.hours` is `null` and
+  nothing renders; guessing them would set an expectation he never agreed to.
+- `stan@genesisexcavating.com` set up, with the old
+  `stan@genesisexcavationwa.com` forwarding to it so nothing bounces.
+- If he owns `genesisexcavationwa.com`, point it at this site as a 301.
+
+### Deliberately not on the site
+
+No licence number, UBI, bond, insurance carrier, equipment list, crew size,
+years in business, or completed jobs. None of it was confirmed, and inventing
+any of it is the fastest way to be caught out by one follow-up question. The
+copy is written so nothing depends on a number we cannot stand behind. Add them
+to `company.ts` and the relevant sections once Stan supplies them.
+
+There is also no permitting or regulatory detail — notice periods, thresholds
+and agency names go stale, and a wrong one becomes Stan's problem. The site says
+we handle the notifications, without quoting the rules.
+
+---
+
+## Deploying
+
+Push to `main`; Vercel builds it. Add the domain `genesisexcavating.com` in the
+Vercel project, set `NEXT_PUBLIC_WEB3FORMS_KEY`, then submit
+`https://genesisexcavating.com/sitemap.xml` in Google Search Console.
+
+Do not add `output: 'export'` — it disables `next/image`, and this is a
+photo-driven site.
+
+### Measured at build
+
+Lighthouse on the home page: **100** performance / accessibility / best
+practices / SEO on desktop, **91** performance on mobile. Zero axe-core WCAG
+2.1 AA violations across all seven routes at 375px and 1440px.

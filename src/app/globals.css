@@ -1,1 +1,131 @@
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Tokens. Never hardcode a hex outside this block.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-soil-deep: #221e1a;
+  --color-soil-mid: #4a3f35;
+  --color-aggregate: #8c8781;
+  --color-chalk: #e8e4dc;
+  --color-orange: #f17d04;
+  --color-iron: #b4451f;
+
+  /* One variable family carries the whole site. Archivo has wdth 62-125. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-input: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Depth of every diagonal section cut. One value, so every cut matches. */
+    --cut: clamp(20px, 2.6vw, 56px);
+    /* Focus rings are NOT orange - orange is spent on the four permitted uses.
+       Each surface sets this to whatever contrasts with it. */
+    --focus-ring: var(--color-chalk);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-soil-deep);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 100;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-orange);
+    color: var(--color-soil-deep);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Type roles. wdth is driven through font-variation-settings so that ordinary
+   font-weight utilities keep working on top of it.
+--------------------------------------------------------------------------- */
+@utility type-display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility type-body {
+  font-variation-settings: "wdth" 100;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@utility type-figure {
+  font-variation-settings: "wdth" 75;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Body copy stays readable: the brief caps line length at 70 characters. */
+@utility measure {
+  max-width: 70ch;
+}
+
+/* ---------------------------------------------------------------------------
+   Strata. Each section overlaps the one above by --cut and clips its own top
+   edge on a shallow diagonal, so the lower band shows through the slice.
+   Every cut falls the same direction - that is what reads as bedding planes.
+--------------------------------------------------------------------------- */
+@utility stratum-cut {
+  margin-top: calc(-1 * var(--cut));
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+
+/* Low-contrast contour texture. soil-mid bands only, per the brief. */
+@utility contour {
+  background-image: repeating-linear-gradient(
+    -1.4deg,
+    transparent 0 13px,
+    color-mix(in srgb, var(--color-aggregate) 7%, transparent) 13px 14px
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Exactly one orchestrated moment on the site: the strata drift as the
+   page scrolls. Everything else moves only on click or tap.
+--------------------------------------------------------------------------- */
+@keyframes strata-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -24px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .strata-drift {
+      animation: strata-drift linear both;
+      animation-timeline: scroll(root block);
+      will-change: transform;
+    }
+  }
+}
