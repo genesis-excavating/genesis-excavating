@@ -62,9 +62,10 @@ site. The NAP in `src/content/company.ts` must match the profile exactly.
 
 ## The photographs are placeholders
 
-Every image in `public/images/` is a CC0 or Public Domain Mark stock photo
-standing in until Stan supplies his own. Sources are recorded in
-`src/content/media.ts`.
+Every image in `public/images/` is a CC0, Public Domain Mark or public-domain
+stock photo standing in until Stan supplies his own. Sources are recorded in
+`src/content/media.ts`. All are free for commercial use with no attribution
+required, which is why the licence filter was set that way.
 
 **None of them are Genesis's machines, crews or jobsites, and nothing on the
 site presents them as such.** That is also why there is no `/projects` page and
@@ -130,5 +131,5 @@ photo-driven site.
 ### Measured at build
 
 Lighthouse on the home page: **100** performance / accessibility / best
-practices / SEO on desktop, **91** performance on mobile. Zero axe-core WCAG
+practices / SEO on desktop, **95** performance on mobile. Zero axe-core WCAG
 2.1 AA violations across all seven routes at 375px and 1440px.

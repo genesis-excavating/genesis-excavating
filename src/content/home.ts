@@ -59,7 +59,7 @@ export const home = {
   },
 
   contact: {
-    heading: "Get a bid",
+    heading: "Get a free quote",
     body: "Tell us what the site is, what has to come out, and when you need it clear. If it is something we should not be doing, we will tell you that too.",
   },
 } as const;

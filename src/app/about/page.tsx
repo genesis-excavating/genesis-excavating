@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { Button } from "@/components/ui/Button";
+import { CallToAction } from "@/components/ui/CallToAction";
 import { PhoneLink } from "@/components/ui/PhoneLink";
-import { company } from "@/content/company";
 import { media } from "@/content/media";
 
 export const metadata: Metadata = {
@@ -115,14 +114,7 @@ export default function AboutPage() {
           <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
             Tell us about the site
           </h2>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href={company.phone.href}>
-              Call {company.phone.display}
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Request a bid
-            </Button>
-          </div>
+          <CallToAction className="mt-8" />
         </Container>
       </Stratum>
     </main>

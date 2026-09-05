@@ -4,6 +4,7 @@ import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
 import { Button } from "@/components/ui/Button";
+import { CallToAction } from "@/components/ui/CallToAction";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { addressOneLine, company } from "@/content/company";
 import { home } from "@/content/home";
@@ -36,14 +37,7 @@ export default function HomePage() {
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             {home.hero.sub}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Button href={company.phone.href}>
-              Call {company.phone.display}
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Request a bid
-            </Button>
-          </div>
+          <CallToAction className="mt-10" />
         </Container>
       </section>
 
@@ -92,6 +86,12 @@ export default function HomePage() {
               <p className="type-body measure mt-5 text-soil-mid">
                 {home.capability.intro}
               </p>
+              {/* Fills the open column beside the condition list. */}
+              <SitePhoto
+                photo={media.groundCut}
+                sizes="(max-width: 768px) 100vw, 28rem"
+                className="mt-10 hidden aspect-[5/4] w-full md:block"
+              />
             </div>
 
             <dl className="mt-12 md:mt-2">
@@ -149,7 +149,8 @@ export default function HomePage() {
       {/* 5. Stan -------------------------------------------------------- */}
       <Stratum tone="mid" rule contour className="pb-24">
         <Container>
-          <div className="md:max-w-3xl">
+          <div className="md:grid md:grid-cols-[1fr_minmax(0,22rem)] md:items-center md:gap-16">
+          <div>
             <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
               {home.owner.heading}
             </h2>
@@ -160,6 +161,12 @@ export default function HomePage() {
               {home.owner.note}
             </p>
             <PhoneLink className="mt-8 block text-[clamp(2rem,6vw,3.5rem)]" />
+          </div>
+            <SitePhoto
+              photo={media.machineDetail}
+              sizes="(max-width: 768px) 100vw, 22rem"
+              className="mt-10 aspect-[4/3] w-full md:mt-0"
+            />
           </div>
         </Container>
       </Stratum>
@@ -175,9 +182,7 @@ export default function HomePage() {
               <p className="type-body measure mt-5 text-soil-mid">
                 {home.contact.body}
               </p>
-              <Button href="/contact" className="mt-8">
-                Request a bid
-              </Button>
+              <CallToAction className="mt-8" />
             </div>
 
             <dl className="mt-12 space-y-6 md:mt-0">

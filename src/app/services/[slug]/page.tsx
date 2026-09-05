@@ -4,9 +4,8 @@ import { notFound } from "next/navigation";
 
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { Button } from "@/components/ui/Button";
+import { CallToAction } from "@/components/ui/CallToAction";
 import { cities } from "@/content/cities";
-import { company } from "@/content/company";
 import { media } from "@/content/media";
 import { serviceBySlug, services } from "@/content/services";
 
@@ -125,14 +124,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             Tell us the site and what has to happen to it. If it is not work we
             should be doing, we will say so.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
-            <Button href={company.phone.href}>
-              Call {company.phone.display}
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Request a bid
-            </Button>
-          </div>
+          <CallToAction className="mt-8" />
         </Container>
       </Stratum>
     </main>

@@ -6,7 +6,7 @@ import { PhoneLink } from "@/components/ui/PhoneLink";
 import { addressOneLine, company } from "@/content/company";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Free quote",
   description:
     "Call (253) 232-8481 or send the details of your site. Genesis Excavation & Demolition, 8445 1st Ave S, Seattle WA 98108.",
   alternates: { canonical: "/contact" },
@@ -22,7 +22,7 @@ export default function ContactPage() {
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
-            Get a bid
+            Get a free quote
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             The fastest way to get a number is to call. If it is easier to write

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { Button } from "@/components/ui/Button";
+import { CallToAction } from "@/components/ui/CallToAction";
 import { cities, cityBySlug } from "@/content/cities";
-import { company } from "@/content/company";
+import { media } from "@/content/media";
 import { serviceBySlug } from "@/content/services";
 
 export function generateStaticParams() {
@@ -56,6 +57,14 @@ export default async function CityPage(
           </p>
         </Container>
       </Stratum>
+
+      <div className="relative">
+        <SitePhoto
+          photo={media[city.photo]}
+          sizes="100vw"
+          className="h-[34svh] min-h-56 w-full md:h-[46svh]"
+        />
+      </div>
 
       {/* The ground. This is the part that genuinely differs city to city. */}
       <Stratum tone="chalk" rule className="pb-20">
@@ -132,14 +141,7 @@ export default async function CityPage(
               Call and describe the site. We would rather look at it than price
               it off a drawing.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button href={company.phone.href}>
-                Call {company.phone.display}
-              </Button>
-              <Button href="/contact" variant="ghost">
-                Request a bid
-              </Button>
-            </div>
+            <CallToAction className="mt-8" />
           </div>
         </Container>
       </Stratum>

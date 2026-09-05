@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CorridorDiagram } from "@/components/media/CorridorDiagram";
+import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
 import { cities } from "@/content/cities";
 import { company } from "@/content/company";
+import { media } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Service areas",
@@ -43,6 +45,14 @@ export default function ServiceAreasPage() {
           </div>
         </Container>
       </Stratum>
+
+      <div className="relative">
+        <SitePhoto
+          photo={media.clearingForest}
+          sizes="100vw"
+          className="h-[30svh] min-h-48 w-full md:h-[40svh]"
+        />
+      </div>
 
       <Stratum tone="chalk" rule className="pb-20">
         <Container>

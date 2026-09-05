@@ -1,3 +1,5 @@
+import type { MediaKey } from "./media";
+
 /**
  * City pages.
  *
@@ -30,6 +32,8 @@ export type City = {
   areas: Area[];
   /** Slugs of the services that matter most here, most relevant first. */
   emphasis: string[];
+  /** Banner image. One per city — repeating a photo makes pages look templated. */
+  photo: MediaKey;
   metaTitle: string;
   metaDescription: string;
 };
@@ -74,6 +78,7 @@ export const cities: City[] = [
       },
     ],
     emphasis: ["demolition", "excavation", "underground-utilities"],
+    photo: "gradedSite",
     metaTitle: "Excavation & Demolition in Seattle | Genesis",
     metaDescription:
       "Excavation, demolition and site prep in Seattle, from a yard on 1st Ave S. Tight urban lots, slopes and valley fill. Call (253) 232-8481.",
@@ -113,6 +118,7 @@ export const cities: City[] = [
       },
     ],
     emphasis: ["demolition", "excavation", "trucking-hauling"],
+    photo: "loadingTruck",
     metaTitle: "Excavation & Demolition in Tacoma | Genesis",
     metaDescription:
       "Demolition, excavation and hauling in Tacoma and Pierce County. Hillside lots, older housing stock, tideflat industrial ground.",
@@ -148,6 +154,7 @@ export const cities: City[] = [
       },
     ],
     emphasis: ["site-preparation", "underground-utilities", "excavation"],
+    photo: "massExcavation",
     metaTitle: "Excavation & Demolition in Everett | Genesis",
     metaDescription:
       "Excavation, site prep and utility work in Everett and Snohomish County. Delta flats, the old grid, and newer ground to the south.",
@@ -183,6 +190,7 @@ export const cities: City[] = [
       },
     ],
     emphasis: ["site-preparation", "excavation", "trucking-hauling"],
+    photo: "dozerMound",
     metaTitle: "Excavation & Land Clearing in Olympia | Genesis",
     metaDescription:
       "Land clearing, excavation and site prep in Olympia and Thurston County. Wooded parcels, stump removal, cut-and-fill on site.",

@@ -164,7 +164,7 @@ export function SiteHeader() {
 
         <div className="ml-auto hidden items-center gap-5 lg:ml-0 lg:flex">
           <PhoneLink className="text-lg" />
-          <Button href="/contact">Request a bid</Button>
+          <Button href="/contact">Free quote</Button>
         </div>
 
         {/* Mobile toggle ----------------------------------------------- */}
@@ -223,7 +223,7 @@ export function SiteHeader() {
               Contact
             </Link>
             <Button href="/contact" className="mt-2">
-              Request a bid
+              Free quote
             </Button>
           </div>
         </nav>
