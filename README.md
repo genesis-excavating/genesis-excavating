@@ -1,7 +1,7 @@
 # Genesis Excavation & Demolition — marketing site
 
-Static marketing site for an excavation and demolition contractor working the
-I-5 corridor from Olympia to Everett, out of a yard at 8445 1st Ave S, Seattle.
+Static marketing site for an excavation and demolition contractor working
+Seattle, Tacoma, Everett and Olympia, out of a yard at 8445 1st Ave S, Seattle.
 
 Its one job is to get the phone to ring. No backend, no CMS, no database.
 

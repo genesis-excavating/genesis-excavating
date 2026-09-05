@@ -35,8 +35,8 @@ export const company = {
   },
 
   serviceArea: {
-    corridor: "Olympia to Everett",
-    description: "The I-5 corridor, Olympia to Everett.",
+    corridor: "Seattle, Tacoma, Everett and Olympia",
+    description: "Seattle, Tacoma, Everett and Olympia, along the I-5 corridor.",
     counties: ["King", "Pierce", "Snohomish", "Thurston"],
   },
 

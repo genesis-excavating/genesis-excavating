@@ -10,7 +10,7 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Demolition, excavation and earthwork, site preparation, underground utilities, trucking and hauling along the I-5 corridor.",
+    "Demolition, excavation and earthwork, site preparation, underground utilities, trucking and hauling across Seattle, Tacoma, Everett and Olympia.",
 };
 
 export default function ServicesPage() {

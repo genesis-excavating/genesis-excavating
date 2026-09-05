@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { company } from "@/content/company";
 import { MARK_PATHS, MARK_VIEWBOX } from "@/components/media/logo-paths";
 
-export const alt = `${company.name} — excavation and demolition, Olympia to Everett`;
+export const alt = `${company.name} — excavation, demolition and site prep across ${company.serviceArea.corridor}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -65,7 +65,7 @@ export default async function OpengraphImage() {
             maxWidth: 940,
           }}
         >
-          Excavation and demolition, Olympia to Everett
+          We dig it out, take it down, and haul it away
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

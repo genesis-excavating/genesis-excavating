@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${company.name}`,
   },
   description:
-    "Excavation, demolition, site prep and hauling along the I-5 corridor from Olympia to Everett. Call Stan at (253) 232-8481 for a bid.",
+    "Excavation, demolition, site prep and hauling in Seattle, Tacoma, Everett and Olympia. Call Stan at (253) 232-8481 for a bid.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

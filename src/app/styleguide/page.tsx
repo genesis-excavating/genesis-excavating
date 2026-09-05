@@ -54,7 +54,7 @@ export default function StyleguidePage() {
             </p>
             <p className="type-display text-6xl">Excavation</p>
             <p className="type-display text-4xl">Demolition &amp; site prep</p>
-            <p className="type-display text-2xl">Olympia to Everett</p>
+            <p className="type-display text-2xl">Seattle to Olympia</p>
           </div>
 
           <div>
@@ -64,7 +64,7 @@ export default function StyleguidePage() {
             <p className="type-body measure mt-1">
               We clear the site, take the structure down, haul it off, and leave
               ground the next trade can build on. Most of our work is along I-5
-              between Olympia and Everett.
+              between Everett and Olympia.
             </p>
           </div>
 

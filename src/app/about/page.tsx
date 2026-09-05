@@ -10,7 +10,7 @@ import { media } from "@/content/media";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Genesis Excavation & Demolition is a small excavation and demolition outfit working the I-5 corridor from a yard on 1st Ave S in Seattle.",
+    "Genesis Excavation & Demolition is a small excavation and demolition outfit working Seattle, Tacoma, Everett and Olympia, from a yard on 1st Ave S in Seattle.",
   alternates: { canonical: "/about" },
 };
 
@@ -44,12 +44,12 @@ export default function AboutPage() {
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
-            A small outfit on the I-5 corridor
+            A small outfit out of south Seattle
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             Genesis Excavation &amp; Demolition works out of a yard on 1st Ave S
-            in Seattle, between Olympia and Everett. We dig, we take things down,
-            and we haul them away.
+            in Seattle, across Tacoma, Everett and Olympia. We dig, we take
+            things down, and we haul them away.
           </p>
         </Container>
       </Stratum>

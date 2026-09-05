@@ -43,7 +43,7 @@ export const services: Service[] = [
     photo: "demolition",
     metaTitle: "Demolition Contractor | Seattle & I-5 Corridor",
     metaDescription:
-      "Structural and selective demolition, concrete and foundation removal, debris haul-off. Seattle to Olympia and Everett. Call (253) 232-8481.",
+      "Structural and selective demolition, concrete and foundation removal, debris haul-off in Seattle, Tacoma, Everett and Olympia.",
   },
   {
     slug: "excavation",
@@ -65,7 +65,7 @@ export const services: Service[] = [
     photo: "excavation",
     metaTitle: "Excavation & Earthwork | Seattle Area Contractor",
     metaDescription:
-      "Mass and foundation excavation, grading, cut-and-fill, backfill and compaction along the I-5 corridor. Call Stan at (253) 232-8481.",
+      "Mass and foundation excavation, grading, cut-and-fill, backfill and compaction in Seattle and across Puget Sound. Call (253) 232-8481.",
   },
   {
     slug: "site-preparation",
@@ -86,7 +86,7 @@ export const services: Service[] = [
     photo: "sitePrep",
     metaTitle: "Site Preparation & Land Clearing | Puget Sound",
     metaDescription:
-      "Land clearing, stump and tree removal, erosion control and building pad prep from Olympia to Everett. Call (253) 232-8481.",
+      "Land clearing, stump and tree removal, erosion control and building pad prep in Seattle, Tacoma, Everett and Olympia.",
   },
   {
     slug: "underground-utilities",
@@ -126,7 +126,7 @@ export const services: Service[] = [
     photo: "hauling",
     metaTitle: "Construction Hauling & Aggregate Delivery | Seattle",
     metaDescription:
-      "Material import and export, aggregate delivery and construction debris removal along the I-5 corridor. Call (253) 232-8481.",
+      "Material import and export, aggregate delivery and construction debris removal across the Seattle area. Call (253) 232-8481.",
   },
 ];
 

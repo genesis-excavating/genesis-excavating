@@ -9,7 +9,7 @@ import { company } from "@/content/company";
 export const metadata: Metadata = {
   title: "Service areas",
   description:
-    "Genesis works the I-5 corridor from Olympia to Everett — King, Pierce, Snohomish and Thurston counties, from a yard on 1st Ave S in Seattle.",
+    "Genesis works Seattle, Tacoma, Everett and Olympia — King, Pierce, Snohomish and Thurston counties — from a yard on 1st Ave S in Seattle.",
   alternates: { canonical: "/service-areas" },
 };
 
@@ -24,9 +24,10 @@ export default function ServiceAreasPage() {
           <div className="mt-10 md:grid md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16">
             <div>
               <p className="type-body measure text-lg text-chalk/85">
-                We work the I-5 corridor between Olympia and Everett. The yard is
-                on 1st Ave S in Seattle, which puts the middle of that run inside
-                a short drive and the ends of it inside a comfortable one.
+                We work Seattle, Tacoma, Everett and Olympia, and the ground in
+                between them along I-5. The yard is on 1st Ave S in Seattle, which
+                puts most of that inside a short drive and the ends of it inside a
+                comfortable one.
               </p>
               <p className="type-body measure mt-5 text-chalk/80">
                 Distance matters on this kind of work. Getting a machine to a

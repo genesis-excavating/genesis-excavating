@@ -5,8 +5,8 @@
 
 export const home = {
   hero: {
-    headline: "Excavation and demolition, Olympia to Everett",
-    sub: "Site prep, earthwork, underground utilities and hauling, run out of a yard on 1st Ave S in Seattle.",
+    headline: "We dig it out, take it down, and haul it away",
+    sub: "Excavation, demolition and site prep across Seattle, Tacoma, Everett and Olympia. Run out of a yard on 1st Ave S in Seattle.",
   },
 
   services: {
@@ -49,7 +49,7 @@ export const home = {
 
   where: {
     heading: "Where we work",
-    body: "We work the I-5 corridor between Olympia and Everett — King, Pierce, Snohomish and Thurston counties. The yard is in Seattle, so most of the corridor is a short enough run that we can walk a site before quoting it.",
+    body: "We work Seattle, Tacoma, Everett and Olympia, and the King, Pierce, Snohomish and Thurston county ground in between. The yard is in Seattle, so most of that is a short enough run that we can walk a site before quoting it.",
   },
 
   owner: {
