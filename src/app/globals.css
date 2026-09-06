@@ -113,10 +113,10 @@
 --------------------------------------------------------------------------- */
 @keyframes strata-drift {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, -24px, 0);
   }
   to {
-    transform: translate3d(0, -24px, 0);
+    transform: translate3d(0, 24px, 0);
   }
 }
 
@@ -124,7 +124,11 @@
   @supports (animation-timeline: scroll()) {
     .strata-drift {
       animation: strata-drift linear both;
-      animation-timeline: scroll(root block);
+      /* Each band drives its own drift as it crosses the viewport. A single
+         document-length timeline spread the whole 48px over the entire page,
+         which is not perceptible. */
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
       will-change: transform;
     }
   }

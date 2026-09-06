@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
-import { Container, Stratum } from "@/components/strata/Stratum";
+import { Container, CutRule, Stratum } from "@/components/strata/Stratum";
 import { Button } from "@/components/ui/Button";
 import { CallToAction } from "@/components/ui/CallToAction";
 import { PhoneLink } from "@/components/ui/PhoneLink";
@@ -74,6 +74,28 @@ export default function HomePage() {
           </ul>
         </Container>
       </Stratum>
+
+      {/* Full-bleed breather between the two dense reading sections. Carries
+          the same diagonal boundary as every other band. */}
+      <section className="stratum-cut relative isolate">
+        <SitePhoto
+          photo={media.massExcavation}
+          sizes="100vw"
+          className="h-[46svh] min-h-64 w-full md:h-[58svh]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-soil-deep via-soil-deep/45 to-transparent"
+        />
+        {/* After the photo: both are positioned, so DOM order decides which
+            paints on top and the rule has to come last to be visible. */}
+        <CutRule />
+        <Container className="absolute inset-x-0 bottom-0 pb-10 md:pb-16">
+          <p className="type-display max-w-[20ch] text-[clamp(1.5rem,3.6vw,2.75rem)] text-chalk">
+            {home.band.line}
+          </p>
+        </Container>
+      </section>
 
       {/* 3. Capability -------------------------------------------------- */}
       <Stratum tone="chalk" rule className="pb-24">

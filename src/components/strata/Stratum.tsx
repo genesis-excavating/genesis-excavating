@@ -25,7 +25,7 @@ const TONE: Record<Tone, string> = {
  * leaves width:auto, which resolves from the viewBox ratio (height x 10) and
  * renders a stub a few hundred pixels wide instead of spanning the section.
  */
-function CutRule() {
+export function CutRule() {
   return (
     <svg
       className="pointer-events-none absolute inset-x-0 top-px w-full text-orange"
@@ -75,7 +75,6 @@ export function Stratum({
         "relative",
         TONE[tone],
         cut ? "stratum-cut" : "",
-        contour ? "contour" : "",
         className,
       ]
         .filter(Boolean)
@@ -87,7 +86,16 @@ export function Stratum({
       }
     >
       {cut && rule ? <CutRule /> : null}
-      {children}
+      {/* Texture sits on its own layer so the drift moves the ground, not the
+          copy. Extra vertical slack keeps the travel from exposing an edge. */}
+      {contour ? (
+        <div
+          aria-hidden="true"
+          className="contour strata-drift pointer-events-none absolute inset-x-0 -top-10 -bottom-10"
+        />
+      ) : null}
+      {/* Positioned so the children paint above that layer. */}
+      <div className="relative">{children}</div>
     </Tag>
   );
 }

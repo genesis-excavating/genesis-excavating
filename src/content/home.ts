@@ -15,6 +15,10 @@ export const home = {
       "Five kinds of work. If a job needs something we do not do, we will say so rather than take it on and sort it out later.",
   },
 
+  band: {
+    line: "The ground decides more of the price than the drawing does.",
+  },
+
   capability: {
     heading: "What we take on",
     intro:
