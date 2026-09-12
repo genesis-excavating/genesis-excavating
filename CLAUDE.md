@@ -8,7 +8,7 @@ Marketing site for an excavation and demolition contractor based at
 (Thurston, Pierce, King, Snohomish counties).
 Phone: (253) 232-8481. Domain: genesisexcavating.com.
 Audience: general contractors, developers, and property owners who need a bid.
-Primary job: get the phone to ring. No backend, no CMS, no auth.
+Primary job: get a bid request in. No backend, no CMS, no auth.
 
 ## Stack
 - Next.js App Router, TypeScript, deployed on Vercel
@@ -50,8 +50,15 @@ role-tagged paths whose fills come from CSS variables:
 - On dark surfaces: ink and mass `chalk`, notch `soil-deep`, accent `orange`.
   A full-black logo is invisible on `soil-deep` — always reverse it there.
 
-The excavator mark alone works as favicon, mobile header, and section marker.
-Keep the full lockup with "Excavation & Demolition" in the header, footer, and OG image.
+The excavator mark alone works as favicon, section marker, and the OG card.
+The header and footer use `Logo`, which is the mark over the GENESIS wordmark.
+
+The "EXCAVATION & DEMOLITION" strap line is opt-in via `<Logo tagline />` and is
+currently used nowhere but the styleguide. At header and footer sizes it sets a
+few pixels tall and reads as dirt on the logo rather than as words, so it earns
+its place only where the lockup is given real width. The trade is always stated
+elsewhere on the page — the SVG's `aria-label`, the footer copyright line, and
+the page copy — so nothing is lost by leaving it off.
 
 ### Type
 ONE variable family carries everything. Archivo on Google Fonts is a single
@@ -76,19 +83,37 @@ separate family, it is Archivo at wdth 125. Load it once with `axes: ['wdth']`.
 ONE orchestrated moment on the site: scrolling past the hero drives a horizontal
 cut line down the page while strata bands shift. Native CSS scroll-driven
 animation, no library.
+
+The mobile quote bar is the one other moving part: it slides up when no in-page
+CTA is on screen and retreats when one comes back. That is a state change in a
+control, not a reveal — the bar is reporting whether it is currently the only
+way to act, and sliding is how it says so without a layout jump. It animates on
+a first scroll, never on page load.
+
 Everything else: no entrance animation, no fade-and-slide-up on section reveal,
-no hover lift on cards. Motion only in direct response to a click or tap.
-Respect `prefers-reduced-motion`.
+no hover lift on cards. Motion only in response to a click, a tap, or a control
+changing state. Respect `prefers-reduced-motion` — both moments do.
 
 ## Honesty constraints — these are not style preferences
 - NO licence number, UBI, bond, insurance carrier, equipment list, crew size, or
   years in business anywhere on the site. We do not have them. Write copy that
   never depends on a number we cannot verify.
-- Genesis is a young company with no completed jobs to show. Never imply a track
-  record. Lean on scope of work, service area, and Stan himself.
+- There are no completed jobs to show. Never imply a track record. Lean on scope
+  of work and service area. Do NOT write copy that advertises the company as new
+  or small — that was cut; state what the work is, not how young the outfit is.
+- The word "yard" appears nowhere in site copy. The 1st Ave S address is
+  published on /contact and in the LocalBusiness schema and that is all — no
+  depot, no "we are based here", no distances measured from it. City distances
+  use Seattle as a plain map reference instead.
+- No "You deal with Stan" section. `company.owner` is kept for the Business
+  Profile but is not rendered.
 - Photography is licensed stock standing in until Stan supplies his own. It must
   NEVER be captioned, framed, or implied to be Genesis's own work or equipment.
-- No `/projects` page and no "selected work" section until real job photos exist.
+- `/projects` exists, but `projects` in `content/projects.ts` is an EMPTY array
+  and stays empty until Stan supplies photographs of jobs Genesis actually did.
+  The page renders job shapes — the kinds of work and what drives the price —
+  until then. Never put a stock image behind a project title: that invents a
+  track record, and one follow-up question from a GC ends the bid.
 
 ## Hard bans — what makes AI-generated pages recognizable
 - Safety yellow, hazard stripes, hard-hat or gear icons
@@ -105,16 +130,34 @@ Respect `prefers-reduced-motion`.
 
 ## SEO
 - One page per service at /services/[slug]
-- City pages at /service-areas/[city] — Seattle, Tacoma, Everett, Olympia only
+- City pages at /service-areas/[city]. Seattle, Tacoma, Everett and Olympia are
+  `featured: true` and carry the nav, the footer and the top of the hub. Every
+  other city is hub-and-sitemap only — a nav or footer menu listing a dozen city
+  names is a keyword block wherever it sits.
 - Each city page must be 60–70% unique content. Never a template with the city
   name swapped — that is doorway abuse under Google's spam policy and gets pages
   deindexed. If there is no real local content for a city, do not create the page.
 - Regional facts that apply to every city (asbestos survey before demolition)
   live ONCE on the demolition service page and are linked, never restated per city.
-- Link city pages from a /service-areas nav item, never from a footer keyword block
+- The nav item is one plain link labelled "Service locations" pointing at the
+  hub — no dropdown of city names. The hub ranks and explains them instead.
+- Adding a city means writing its ground, its neighbourhoods and its own banner
+  photo in `content/cities.ts`. If there is nothing specific to say about the
+  ground or the access there, that city does not get a page.
 - LocalBusiness schema with consistent NAP: Genesis Excavation & Demolition,
   8445 1st Ave S, Seattle WA 98108, (253) 232-8481
 - Unique title tag under 60 chars and unique meta description per page
+
+## Phone number — one page only
+The number appears on /contact and nowhere else on the site. Not in the header,
+not in the footer, not in a CTA, not in a meta description, not on the OG card.
+Every call to action on every other page is the orange "Get a free quote" button
+pointing at /contact, including the mobile sticky bar.
+
+The one exception is `LocalBusinessSchema`, which keeps `telephone` — that is
+structured data for the Business Profile and the NAP has to stay consistent
+there. `PhoneLink` still exists and is still a `tel:` link; it is just only
+rendered from /contact.
 
 ## Copy voice
 Plain, direct, competent. This trade is unglamorous and the writing should be too.
@@ -123,6 +166,12 @@ with real units. Active voice: "We clear the site," not "site clearing is provid
 
 ## Images
 - All through `next/image`. `priority` on the hero only.
+- AVIF is enabled in `next.config.ts` and WebP sits behind it as the fallback.
+  Files in `public/images/` are NEVER served to anyone — next/image re-encodes
+  from them per request. So compressing the sources harder does not speed the
+  site up, and it does harm output quality, because every artefact baked into a
+  source gets re-encoded into every derivative. Leave them as clean as they are
+  and tune `quality` instead.
 - Explicit `sizes` on full-bleed images. `placeholder="blur"` everywhere.
 - Sources in `public/images/`, pre-compressed under 400KB each.
 - Never hotlink an external image URL. Record every source URL in `content/media.ts`.
@@ -134,5 +183,8 @@ with real units. Active voice: "We clear the site," not "site clearing is provid
 - Visible keyboard focus on every interactive element
 - Real alt text on every image
 - Lighthouse performance and accessibility both 90+
-- Sticky call button on mobile, every route
-- Phone number is a `tel:` link everywhere it appears
+- Sticky "Get a free quote" button on mobile, every route except /contact. It
+  hides while any `data-quote-anchor` (a `CallToAction`) is on screen, so no
+  screen ever carries two quote buttons. New CTAs get that attribute for free
+  by going through `CallToAction` rather than a bare `Button`.
+- Phone number is a `tel:` link everywhere it appears (which is /contact only)

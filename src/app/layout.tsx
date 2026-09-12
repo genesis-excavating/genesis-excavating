@@ -4,7 +4,7 @@ import "./globals.css";
 import { company } from "@/content/company";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { StickyCallBar } from "@/components/layout/StickyCallBar";
+import { StickyQuoteBar } from "@/components/layout/StickyQuoteBar";
 import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
 
 /**
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${company.name}`,
   },
   description:
-    "Excavation, demolition, site prep and hauling in Seattle, Tacoma, Everett and Olympia. Call Stan at (253) 232-8481 for a bid.",
+    "Excavation, demolition, site prep and hauling in Seattle, Tacoma, Everett and Olympia. Tell Stan about the site and get a free quote.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <SiteFooter />
-        <StickyCallBar />
+        <StickyQuoteBar />
         <LocalBusinessSchema />
       </body>
     </html>

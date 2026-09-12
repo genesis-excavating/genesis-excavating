@@ -44,15 +44,25 @@ Delete it whenever you like.
 
 ## Two things to set up before launch
 
-**1. The bid form is not connected.** It needs a free Web3Forms key:
+**1. Verify the sending domain in Resend.** The bid form on `/contact` posts to
+`/api/bid`, which sends through Resend. Locally the key is already in
+`.env.local`; for production set both of these in the Vercel project:
 
-1. Go to https://web3forms.com and enter `stan@genesisexcavating.com`.
-2. Copy the access key into Vercel as `NEXT_PUBLIC_WEB3FORMS_KEY`
-   (and into a local `.env.local` — see `.env.example`).
+| Variable | Notes |
+| --- | --- |
+| `RESEND_API_KEY` | Server-side secret. Never rename it `NEXT_PUBLIC_*` — that would inline it into the browser bundle and let anyone send mail from the account. |
+| `BID_FROM_EMAIL` | The verified sender. |
 
-Until that is set, `/contact` shows the phone number and email instead of a
-submit button. That is deliberate: a form that silently fails to deliver is
-worse than no form.
+`genesisexcavating.com` is verified at https://resend.com/domains, so
+`BID_FROM_EMAIL` is an address on that domain. It needs no mailbox behind it.
+
+Do not point it back at `onboarding@resend.dev`: with that sender Resend
+delivers only to the address the Resend account is registered under and
+returns `403 validation_error` for every other recipient, which looks exactly
+like a broken form.
+
+Replies go straight to whoever filled the form in: the route sets `reply_to` to
+their address.
 
 **2. Claim the Google Business Profile** at 8445 1st Ave S. For a new
 contractor this will do more in the first six months than anything on this
@@ -122,7 +132,7 @@ we handle the notifications, without quoting the rules.
 ## Deploying
 
 Push to `main`; Vercel builds it. Add the domain `genesisexcavating.com` in the
-Vercel project, set `NEXT_PUBLIC_WEB3FORMS_KEY`, then submit
+Vercel project, set `RESEND_API_KEY` and `BID_FROM_EMAIL`, then submit
 `https://genesisexcavating.com/sitemap.xml` in Google Search Console.
 
 Do not add `output: 'export'` — it disables `next/image`, and this is a

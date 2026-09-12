@@ -1,9 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/media/Logo";
-import { PhoneLink } from "@/components/ui/PhoneLink";
 import { company } from "@/content/company";
-import { cities } from "@/content/cities";
 import { services } from "@/content/services";
 import { Container, Stratum } from "@/components/strata/Stratum";
 
@@ -20,8 +18,7 @@ export function SiteFooter() {
               <br />
               {company.address.city}, {company.address.state} {company.address.zip}
             </address>
-            <div className="mt-4 flex flex-col gap-1">
-              <PhoneLink className="text-xl" />
+            <div className="mt-4">
               <a
                 href={`mailto:${company.email}`}
                 className="type-body text-sm text-aggregate hover:underline"
@@ -45,18 +42,31 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="type-figure text-xs text-aggregate">SERVICE AREAS</h2>
+            <h2 className="type-figure text-xs text-aggregate">MORE</h2>
             <ul className="mt-4 space-y-2">
-              {cities.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/service-areas/${c.slug}`}
-                    className="type-body text-sm hover:underline"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/service-areas"
+                  className="type-body text-sm hover:underline"
+                >
+                  All service locations
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects" className="type-body text-sm hover:underline">
+                  Projects
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="type-body text-sm hover:underline">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="type-body text-sm hover:underline">
+                  Contact
+                </Link>
+              </li>
             </ul>
             <p className="type-body mt-4 text-sm text-aggregate">
               {company.serviceArea.description}

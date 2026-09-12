@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
             style={{ display: "flex", height: 3, backgroundColor: "#F17D04", width: 260 }}
           />
           <div style={{ display: "flex", marginTop: 22, fontSize: 32, color: "#E8E4DC" }}>
-            {company.phone.display}
+            {company.domain}
           </div>
         </div>
       </div>

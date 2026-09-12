@@ -5,7 +5,6 @@ import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, CutRule, Stratum } from "@/components/strata/Stratum";
 import { Button } from "@/components/ui/Button";
 import { CallToAction } from "@/components/ui/CallToAction";
-import { PhoneLink } from "@/components/ui/PhoneLink";
 import { addressOneLine, company } from "@/content/company";
 import { home } from "@/content/home";
 import { media } from "@/content/media";
@@ -75,74 +74,27 @@ export default function HomePage() {
         </Container>
       </Stratum>
 
-      {/* Full-bleed breather between the two dense reading sections. Carries
-          the same diagonal boundary as every other band. */}
+      {/* Full-bleed breather between the service list and the map. Carries the
+          same diagonal boundary as every other band, and the cut rule the
+          scroll-driven moment runs along. */}
       <section className="stratum-cut relative isolate">
         <SitePhoto
           photo={media.massExcavation}
           sizes="100vw"
           className="h-[46svh] min-h-64 w-full md:h-[58svh]"
         />
+        {/* Light now that no headline sits on it — just enough to carry the
+            frame into the dark band underneath. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-soil-deep via-soil-deep/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-soil-deep/70 via-soil-deep/15 to-transparent"
         />
         {/* After the photo: both are positioned, so DOM order decides which
             paints on top and the rule has to come last to be visible. */}
         <CutRule />
-        <Container className="absolute inset-x-0 bottom-0 pb-10 md:pb-16">
-          <p className="type-display max-w-[20ch] text-[clamp(1.5rem,3.6vw,2.75rem)] text-chalk">
-            {home.band.line}
-          </p>
-        </Container>
       </section>
 
-      {/* 3. Capability -------------------------------------------------- */}
-      <Stratum tone="chalk" rule className="pb-24">
-        <Container>
-          <div className="md:grid md:grid-cols-[minmax(0,28rem)_1fr] md:gap-16">
-            <div>
-              <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
-                {home.capability.heading}
-              </h2>
-              <p className="type-body measure mt-5 text-soil-mid">
-                {home.capability.intro}
-              </p>
-              {/* Fills the open column beside the condition list. */}
-              <SitePhoto
-                photo={media.groundCut}
-                sizes="(max-width: 768px) 100vw, 28rem"
-                className="mt-10 hidden aspect-[5/4] w-full md:block"
-              />
-            </div>
-
-            <dl className="mt-12 md:mt-2">
-              {home.capability.conditions.map((c) => (
-                <div
-                  key={c.title}
-                  className="border-t border-soil-deep/15 py-6 first:border-t-0 first:pt-0"
-                >
-                  <dt className="type-display text-xl">{c.title}</dt>
-                  <dd className="type-body measure mt-2 text-soil-mid">
-                    {c.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="mt-16 border-t-2 border-soil-deep pt-8 md:max-w-3xl">
-            <h3 className="type-display text-2xl">
-              {home.capability.outcome.heading}
-            </h3>
-            <p className="type-body mt-3 text-soil-mid">
-              {home.capability.outcome.body}
-            </p>
-          </div>
-        </Container>
-      </Stratum>
-
-      {/* 4. Where we work ---------------------------------------------- */}
+      {/* 3. Where we work ---------------------------------------------- */}
       <Stratum tone="deep" rule className="pb-24">
         <Container>
           <div className="md:grid md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16">
@@ -168,32 +120,7 @@ export default function HomePage() {
         </Container>
       </Stratum>
 
-      {/* 5. Stan -------------------------------------------------------- */}
-      <Stratum tone="mid" rule contour className="pb-24">
-        <Container>
-          <div className="md:grid md:grid-cols-[1fr_minmax(0,22rem)] md:items-center md:gap-16">
-          <div>
-            <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
-              {home.owner.heading}
-            </h2>
-            <p className="type-body measure mt-5 text-lg text-chalk/85">
-              {home.owner.body}
-            </p>
-            <p className="type-body measure mt-4 text-chalk/80">
-              {home.owner.note}
-            </p>
-            <PhoneLink className="mt-8 block text-[clamp(2rem,6vw,3.5rem)]" />
-          </div>
-            <SitePhoto
-              photo={media.machineDetail}
-              sizes="(max-width: 768px) 100vw, 22rem"
-              className="mt-10 aspect-[4/3] w-full md:mt-0"
-            />
-          </div>
-        </Container>
-      </Stratum>
-
-      {/* 6. Contact ----------------------------------------------------- */}
+      {/* 4. Contact ----------------------------------------------------- */}
       <Stratum tone="chalk" rule className="pb-24">
         <Container>
           <div className="md:grid md:grid-cols-2 md:gap-16">
@@ -209,12 +136,6 @@ export default function HomePage() {
 
             <dl className="mt-12 space-y-6 md:mt-0">
               <div>
-                <dt className="type-figure text-xs text-soil-mid">PHONE</dt>
-                <dd>
-                  <PhoneLink className="text-3xl" />
-                </dd>
-              </div>
-              <div>
                 <dt className="type-figure text-xs text-soil-mid">EMAIL</dt>
                 <dd className="type-body">
                   <a
@@ -226,7 +147,7 @@ export default function HomePage() {
                 </dd>
               </div>
               <div>
-                <dt className="type-figure text-xs text-soil-mid">YARD</dt>
+                <dt className="type-figure text-xs text-soil-mid">ADDRESS</dt>
                 <dd className="type-body">{addressOneLine}</dd>
               </div>
             </dl>

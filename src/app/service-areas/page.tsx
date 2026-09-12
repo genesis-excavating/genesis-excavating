@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { cities } from "@/content/cities";
+import { citiesNorthToSouth } from "@/content/cities";
 import { company } from "@/content/company";
 import { media } from "@/content/media";
 
 export const metadata: Metadata = {
-  title: "Service areas",
+  title: "Service locations",
   description:
-    "Genesis works Seattle, Tacoma, Everett and Olympia — King, Pierce, Snohomish and Thurston counties — from a yard on 1st Ave S in Seattle.",
+    "The towns and cities Genesis works, from Marysville down to Olympia — King, Pierce, Snohomish and Thurston counties, either side of I-5.",
   alternates: { canonical: "/service-areas" },
 };
 
@@ -23,25 +22,21 @@ export default function ServiceAreasPage() {
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
             Where we work
           </h1>
-          <div className="mt-10 md:grid md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16">
-            <div>
-              <p className="type-body measure text-lg text-chalk/85">
-                We work Seattle, Tacoma, Everett and Olympia, and the ground in
-                between them along I-5. The yard is on 1st Ave S in Seattle, which
-                puts most of that inside a short drive and the ends of it inside a
-                comfortable one.
-              </p>
-              <p className="type-body measure mt-5 text-chalk/80">
-                Distance matters on this kind of work. Getting a machine to a
-                site and back is a real cost, and it is the reason we would
-                rather be honest about where we are useful than claim the whole
-                state.
-              </p>
-              <p className="type-body mt-6 text-sm text-aggregate">
-                {company.serviceArea.counties.map((c) => `${c} County`).join(", ")}.
-              </p>
-            </div>
-            <CorridorDiagram className="mt-12 md:mt-0" />
+          <div className="mt-10">
+            <p className="type-body measure text-lg text-chalk/85">
+              We work the towns and cities either side of I-5, from Marysville
+              in the north down to Olympia. Every one of them below has its own
+              page, because the ground and the access change enough between them
+              to be worth saying out loud.
+            </p>
+            <p className="type-body measure mt-5 text-chalk/80">
+              Distance matters on this kind of work. Getting a machine to a site
+              and back is a real cost, and it is the reason we would rather be
+              honest about where we are useful than claim the whole state.
+            </p>
+            <p className="type-body mt-6 text-sm text-aggregate">
+              {company.serviceArea.counties.map((c) => `${c} County`).join(", ")}.
+            </p>
           </div>
         </Container>
       </Stratum>
@@ -57,7 +52,7 @@ export default function ServiceAreasPage() {
       <Stratum tone="chalk" rule className="pb-20">
         <Container>
           <ul>
-            {cities.map((city) => (
+            {citiesNorthToSouth.map((city) => (
               <li key={city.slug} className="border-b border-soil-deep/15">
                 <Link
                   href={`/service-areas/${city.slug}`}
@@ -70,6 +65,11 @@ export default function ServiceAreasPage() {
                     <p className="type-figure mt-1 text-xs text-soil-mid">
                       {city.county}
                     </p>
+                    {city.distance && (
+                      <p className="type-figure mt-1 text-xs text-soil-mid/80">
+                        {city.distance}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <p className="type-body text-soil-mid">{city.blurb}</p>

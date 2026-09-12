@@ -43,14 +43,15 @@ export default async function CityPage(
         <Container>
           <p className="type-figure text-xs text-aggregate">
             <Link href="/service-areas" className="hover:underline">
-              Service areas
+              Service locations
             </Link>
           </p>
           <h1 className="type-display mt-4 text-[clamp(2.5rem,7vw,5rem)]">
             Excavation and demolition in {city.name}
           </h1>
           <p className="type-figure mt-4 text-sm text-aggregate">
-            {city.county} — {city.distance}
+            {city.county}
+            {city.distance ? ` — ${city.distance}` : ""}
           </p>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             {city.blurb}
@@ -138,8 +139,8 @@ export default async function CityPage(
               Working in {city.name}?
             </h2>
             <p className="type-body measure mt-4 text-chalk/80">
-              Call and describe the site. We would rather look at it than price
-              it off a drawing.
+              Tell us what the site is and what has to come out. We would rather
+              look at it than price it off a drawing.
             </p>
             <CallToAction className="mt-8" />
           </div>

@@ -65,7 +65,7 @@ export const services: Service[] = [
     photo: "excavation",
     metaTitle: "Excavation & Earthwork | Seattle Area Contractor",
     metaDescription:
-      "Mass and foundation excavation, grading, cut-and-fill, backfill and compaction in Seattle and across Puget Sound. Call (253) 232-8481.",
+      "Mass and foundation excavation, grading, cut-and-fill, backfill and compaction in Seattle and across Puget Sound. Free quotes.",
   },
   {
     slug: "site-preparation",
@@ -126,7 +126,7 @@ export const services: Service[] = [
     photo: "hauling",
     metaTitle: "Construction Hauling & Aggregate Delivery | Seattle",
     metaDescription:
-      "Material import and export, aggregate delivery and construction debris removal across the Seattle area. Call (253) 232-8481.",
+      "Material import and export, aggregate delivery and construction debris removal across the Seattle area. Free quotes.",
   },
 ];
 

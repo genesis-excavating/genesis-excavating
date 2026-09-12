@@ -29,6 +29,11 @@ export const company = {
     lng: -122.3341,
   },
 
+  /**
+   * Not rendered anywhere on the site — the "You deal with Stan" sections were
+   * cut. Kept because the Business Profile listing needs a named owner and this
+   * stays the one place that name is written down.
+   */
   owner: {
     firstName: "Stan",
     role: "Owner",
@@ -36,7 +41,7 @@ export const company = {
 
   serviceArea: {
     corridor: "Seattle, Tacoma, Everett and Olympia",
-    description: "Seattle, Tacoma, Everett and Olympia, along the I-5 corridor.",
+    description: "Either side of I-5, from Marysville down to Olympia.",
     counties: ["King", "Pierce", "Snohomish", "Thurston"],
   },
 

@@ -30,17 +30,12 @@ export function CorridorDiagram({ className = "" }: { className?: string }) {
 
       <ol className="relative mt-6 border-l border-current/25 pl-8">
         {ordered.map((city) => {
-          const isYard = city.slug === "seattle";
           return (
             <li key={city.slug} className="relative pb-10 last:pb-0">
-              {/* Tick on the corridor. The yard gets the filled marker. */}
+              {/* Tick on the corridor. */}
               <span
                 aria-hidden="true"
-                className={`absolute -left-[calc(2rem+1px)] top-2 block h-2 w-2 -translate-x-1/2 ${
-                  isYard
-                    ? "bg-current ring-4 ring-current/25"
-                    : "bg-current/50"
-                }`}
+                className="absolute -left-[calc(2rem+1px)] top-2 block h-2 w-2 -translate-x-1/2 bg-current/50"
               />
               <Link
                 href={`/service-areas/${city.slug}`}
@@ -50,11 +45,12 @@ export function CorridorDiagram({ className = "" }: { className?: string }) {
               </Link>
               <p className="type-figure mt-1 text-xs text-aggregate">
                 {city.county}
-                {isYard ? " — our yard" : ""}
               </p>
-              <p className="type-body measure mt-2 text-sm opacity-80">
-                {city.distance}.
-              </p>
+              {city.distance && (
+                <p className="type-body measure mt-2 text-sm opacity-80">
+                  {city.distance}.
+                </p>
+              )}
             </li>
           );
         })}

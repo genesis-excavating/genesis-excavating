@@ -3,13 +3,12 @@ import type { Metadata } from "next";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
 import { CallToAction } from "@/components/ui/CallToAction";
-import { PhoneLink } from "@/components/ui/PhoneLink";
 import { media } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Genesis Excavation & Demolition is a small excavation and demolition outfit working Seattle, Tacoma, Everett and Olympia, from a yard on 1st Ave S in Seattle.",
+    "Genesis Excavation & Demolition is a small excavation and demolition outfit working the cities either side of I-5, from Marysville down to Olympia.",
   alternates: { canonical: "/about" },
 };
 
@@ -46,9 +45,9 @@ export default function AboutPage() {
             A small outfit out of south Seattle
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
-            Genesis Excavation &amp; Demolition works out of a yard on 1st Ave S
-            in Seattle, across Tacoma, Everett and Olympia. We dig, we take
-            things down, and we haul them away.
+            Genesis Excavation &amp; Demolition works Seattle, Tacoma, Everett
+            and Olympia, and the I-5 ground in between. We dig, we take things
+            down, and we haul them away.
           </p>
         </Container>
       </Stratum>
@@ -83,28 +82,6 @@ export default function AboutPage() {
                 </li>
               ))}
             </ol>
-          </div>
-        </Container>
-      </Stratum>
-
-      <Stratum tone="mid" rule contour className="pb-20">
-        <Container>
-          <div className="md:max-w-3xl">
-            <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-              You deal with Stan
-            </h2>
-            <p className="type-body measure mt-5 text-lg text-chalk/85">
-              Genesis is small on purpose. The person who looks at your site is
-              the person who prices it and the person who picks up when
-              something changes on the job. There is no account manager in
-              between.
-            </p>
-            <p className="type-body measure mt-4 text-chalk/80">
-              That is the trade-off of hiring a small outfit, and we would rather
-              be straight about it: you get someone who knows your job, and you
-              get one phone number.
-            </p>
-            <PhoneLink className="mt-8 block text-[clamp(2rem,6vw,3.5rem)]" />
           </div>
         </Container>
       </Stratum>

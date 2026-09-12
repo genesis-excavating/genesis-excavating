@@ -1,7 +1,9 @@
 import {
+  FULL_LOCKUP_VIEWBOX,
   LOCKUP_VIEWBOX,
   MARK_PATHS,
   MARK_VIEWBOX,
+  TAGLINE_PATHS,
   WORD_PATHS,
   type LogoPath,
 } from "./logo-paths";
@@ -53,19 +55,31 @@ function Paths({ paths }: { paths: readonly LogoPath[] }) {
   );
 }
 
-/** Full lockup: excavator, rock, GENESIS, EXCAVATION & DEMOLITION. */
+/**
+ * Lockup: excavator, rock, GENESIS.
+ *
+ * The "EXCAVATION & DEMOLITION" strap line is off by default. It only ever set
+ * legibly at large sizes — in a header it renders as a grey smear a few pixels
+ * tall, which reads as dirt on the logo rather than as words. Pass `tagline`
+ * where the lockup is big enough to carry it.
+ *
+ * The accessible name always says the full trading name either way, so nothing
+ * is lost to a screen reader.
+ */
 export function Logo({
   surface = "dark",
   className,
+  tagline = false,
   title = "Genesis Excavation & Demolition",
 }: {
   surface?: Surface;
   className?: string;
+  tagline?: boolean;
   title?: string;
 }) {
   return (
     <svg
-      viewBox={LOCKUP_VIEWBOX}
+      viewBox={tagline ? FULL_LOCKUP_VIEWBOX : LOCKUP_VIEWBOX}
       className={className}
       style={SURFACE[surface]}
       role="img"
@@ -73,6 +87,7 @@ export function Logo({
     >
       <Paths paths={MARK_PATHS} />
       <Paths paths={WORD_PATHS} />
+      {tagline && <Paths paths={TAGLINE_PATHS} />}
     </svg>
   );
 }

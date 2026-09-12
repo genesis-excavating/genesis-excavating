@@ -1,14 +1,16 @@
 import { Button } from "@/components/ui/Button";
-import { company } from "@/content/company";
 
 /**
  * The standard call to action, used at the foot of every page so the offer and
  * the wording never drift between them.
  *
- * "Get a free quote" is the button because an offer converts better than a bare
- * phone number. The number stays directly underneath as a tel: link rather than
- * a second button — most of this traffic is on a phone, and calling has to stay
- * one tap.
+ * One button, no phone number. The number is published on /contact and nowhere
+ * else, so every CTA on the site funnels to that page rather than scattering
+ * the NAP across twenty templates that then have to be kept in sync.
+ *
+ * `data-quote-anchor` is how StickyQuoteBar knows to stay out of the way: the
+ * bar only slides in once no in-page quote button is on screen, so the two
+ * never compete for the same tap.
  */
 export function CallToAction({
   label = "Get a free quote",
@@ -18,17 +20,8 @@ export function CallToAction({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <div className={className} data-quote-anchor="">
       <Button href="/contact">{label}</Button>
-      <p className="type-body mt-4 text-sm opacity-80">
-        Or call{" "}
-        <a
-          href={company.phone.href}
-          className="type-figure underline underline-offset-4"
-        >
-          {company.phone.display}
-        </a>
-      </p>
     </div>
   );
 }

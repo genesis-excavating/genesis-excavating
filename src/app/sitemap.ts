@@ -6,7 +6,7 @@ import { services } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/services", "/service-areas", "/about", "/contact"];
+  const staticRoutes = ["", "/services", "/service-areas", "/projects", "/about", "/contact"];
 
   return [
     ...staticRoutes.map((path) => ({

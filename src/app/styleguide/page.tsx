@@ -72,7 +72,7 @@ export default function StyleguidePage() {
             <p className="type-figure text-xs text-aggregate">
               figures · wdth 75 · wght 600 · tabular
             </p>
-            <p className="type-figure text-3xl">(253) 232-8481</p>
+            <p className="type-figure text-3xl">12 ft cut · 480 cu yd</p>
             <p className="type-figure text-3xl">0123456789</p>
           </div>
         </div>
@@ -86,16 +86,19 @@ export default function StyleguidePage() {
         <div className="mt-4 grid gap-px bg-soil-mid md:grid-cols-2">
           <div className="bg-soil-deep p-10">
             <Logo surface="dark" className="w-64" />
+            <Logo surface="dark" tagline className="mt-8 w-64" />
             <div className="mt-8 flex items-center gap-4">
               <LogoMark surface="dark" className="w-12" />
               <LogoMark surface="dark" className="w-8" />
             </div>
             <p className="type-body mt-6 text-xs text-aggregate">
-              On soil-deep. A full-black lockup would be invisible here.
+              On soil-deep. A full-black lockup would be invisible here. The
+              strap line is opt-in — it needs this much width to set legibly.
             </p>
           </div>
           <div className="bg-chalk p-10 text-soil-deep">
             <Logo surface="light" className="w-64" />
+            <Logo surface="light" tagline className="mt-8 w-64" />
             <div className="mt-8 flex items-center gap-4">
               <LogoMark surface="light" className="w-12" />
               <LogoMark surface="light" className="w-8" />

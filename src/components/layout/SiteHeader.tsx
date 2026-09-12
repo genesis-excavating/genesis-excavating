@@ -4,20 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { Logo, LogoMark } from "@/components/media/Logo";
+import { Logo } from "@/components/media/Logo";
 import { Button } from "@/components/ui/Button";
-import { PhoneLink } from "@/components/ui/PhoneLink";
-import { cities } from "@/content/cities";
 import { services } from "@/content/services";
 
 /**
- * Service-area links live in this dropdown grouped by county, never in a
- * footer keyword block — a list of city names crammed into the footer is
- * itself read as spam, and the brief rules it out.
+ * Service locations are one plain link to the hub rather than a menu of city
+ * names. The hub lists every city north to south and says why each one differs,
+ * which a nav menu cannot. A list of place names in site chrome is a keyword
+ * block wherever it sits.
  */
-const COUNTIES = [...new Set(cities.map((c) => c.county))];
-
-type MenuId = "services" | "areas";
+type MenuId = "services";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -80,8 +77,10 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-6 py-4 md:px-12">
         <Link href="/" className="shrink-0" aria-label="Genesis Excavation and Demolition, home">
-          <Logo surface="dark" className="hidden h-14 w-auto sm:block md:h-16" />
-          <LogoMark surface="dark" className="h-9 w-auto sm:hidden" title="Genesis" />
+          {/* The lockup carries the name on every breakpoint. The mark alone
+              left the mobile header anonymous, and there was 270px of empty
+              header next to it doing nothing. */}
+          <Logo surface="dark" className="h-11 w-auto sm:h-12 md:h-14" />
         </Link>
 
         {/* Desktop nav ------------------------------------------------- */}
@@ -117,42 +116,13 @@ export function SiteHeader() {
             )}
           </div>
 
-          <div className="relative">
-            <button
-              type="button"
-              aria-expanded={open === "areas"}
-              aria-controls="menu-areas"
-              onClick={() => setOpen(open === "areas" ? null : "areas")}
-              className={linkCls("/service-areas")}
-            >
-              Service areas
-            </button>
-            {open === "areas" && (
-              <div
-                id="menu-areas"
-                className="absolute right-0 top-full flex w-[34rem] gap-2 border border-chalk/15 bg-soil-deep p-4 shadow-2xl"
-              >
-                {COUNTIES.map((county) => (
-                  <div key={county} className="flex-1">
-                    <p className="type-figure px-2 text-xs text-aggregate">
-                      {county}
-                    </p>
-                    {cities
-                      .filter((c) => c.county === county)
-                      .map((c) => (
-                        <Link
-                          key={c.slug}
-                          href={`/service-areas/${c.slug}`}
-                          className="mt-1 block px-2 py-2 type-figure text-sm hover:bg-soil-mid"
-                        >
-                          {c.name}
-                        </Link>
-                      ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <Link href="/service-areas" className={linkCls("/service-areas")}>
+            Service locations
+          </Link>
+
+          <Link href="/projects" className={linkCls("/projects")}>
+            Projects
+          </Link>
 
           <Link href="/about" className={linkCls("/about")}>
             About
@@ -163,8 +133,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-5 lg:ml-0 lg:flex">
-          <PhoneLink className="text-lg" />
-          <Button href="/contact">Free quote</Button>
+          <Button href="/contact">Get free quote</Button>
         </div>
 
         {/* Mobile toggle ----------------------------------------------- */}
@@ -203,19 +172,13 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <p className="type-figure mt-8 text-xs text-aggregate">SERVICE AREAS</p>
-          {cities.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/service-areas/${c.slug}`}
-              className="block border-b border-chalk/10 py-3 type-figure"
-            >
-              {c.name}
-              <span className="ml-2 text-xs text-aggregate">{c.county}</span>
-            </Link>
-          ))}
-
           <div className="mt-8 flex flex-col gap-3">
+            <Link href="/service-areas" className="type-figure py-2">
+              Service locations
+            </Link>
+            <Link href="/projects" className="type-figure py-2">
+              Projects
+            </Link>
             <Link href="/about" className="type-figure py-2">
               About
             </Link>
@@ -223,7 +186,7 @@ export function SiteHeader() {
               Contact
             </Link>
             <Button href="/contact" className="mt-2">
-              Free quote
+              Get free quote
             </Button>
           </div>
         </nav>
