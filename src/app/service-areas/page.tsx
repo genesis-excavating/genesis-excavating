@@ -65,11 +65,6 @@ export default function ServiceAreasPage() {
                     <p className="type-figure mt-1 text-xs text-soil-mid">
                       {city.county}
                     </p>
-                    {city.distance && (
-                      <p className="type-figure mt-1 text-xs text-soil-mid/80">
-                        {city.distance}
-                      </p>
-                    )}
                   </div>
                   <div>
                     <p className="type-body text-soil-mid">{city.blurb}</p>

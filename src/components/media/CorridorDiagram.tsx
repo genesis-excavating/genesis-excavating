@@ -46,11 +46,6 @@ export function CorridorDiagram({ className = "" }: { className?: string }) {
               <p className="type-figure mt-1 text-xs text-aggregate">
                 {city.county}
               </p>
-              {city.distance && (
-                <p className="type-body measure mt-2 text-sm opacity-80">
-                  {city.distance}.
-                </p>
-              )}
             </li>
           );
         })}

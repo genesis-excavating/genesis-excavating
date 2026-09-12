@@ -51,7 +51,6 @@ export default async function CityPage(
           </h1>
           <p className="type-figure mt-4 text-sm text-aggregate">
             {city.county}
-            {city.distance ? ` — ${city.distance}` : ""}
           </p>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             {city.blurb}

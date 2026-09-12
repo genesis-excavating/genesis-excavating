@@ -24,11 +24,6 @@ export type City = {
   slug: string;
   name: string;
   county: string;
-  /**
-   * Approximate road distance, measured from Seattle as the corridor's
-   * reference point. Omitted for Seattle itself.
-   */
-  distance?: string;
   /** Opening line for the page and the hub listing. */
   blurb: string;
   ground: string[];
@@ -96,7 +91,6 @@ export const cities: City[] = [
     slug: "tacoma",
     name: "Tacoma",
     county: "Pierce County",
-    distance: "About 25 miles south of Seattle on I-5",
     blurb:
       "Tacoma is a straight run south down I-5, close enough that we can get a machine down and back without the travel swallowing the day.",
     ground: [
@@ -137,7 +131,6 @@ export const cities: City[] = [
     slug: "everett",
     name: "Everett",
     county: "Snohomish County",
-    distance: "About 35 miles north of Seattle on I-5",
     blurb:
       "Everett is a straightforward run up I-5 outside commute hours, and the work up there is a different mix from Seattle's.",
     ground: [
@@ -174,7 +167,6 @@ export const cities: City[] = [
     slug: "olympia",
     name: "Olympia",
     county: "Thurston County",
-    distance: "About 55 miles south of Seattle on I-5",
     blurb:
       "Olympia is the south end of what we cover. It is far enough that we plan the work in longer stretches rather than short visits, which usually suits the jobs down there anyway.",
     ground: [
@@ -211,7 +203,6 @@ export const cities: City[] = [
     slug: "kent",
     name: "Kent",
     county: "King County",
-    distance: "About 20 miles south of Seattle on I-5",
     blurb:
       "Kent is two jobs in one city. The valley floor is the flattest, most open ground we work and the softest; the hills either side of it are ordinary till and ordinary slopes.",
     ground: [
@@ -252,7 +243,6 @@ export const cities: City[] = [
     slug: "renton",
     name: "Renton",
     county: "King County",
-    distance: "About 15 miles south-east of Seattle",
     blurb:
       "Renton is one of the closest cities to Seattle that we work, near enough that we can look at a site in the morning and still get a machine somewhere else that afternoon.",
     ground: [
@@ -293,7 +283,6 @@ export const cities: City[] = [
     slug: "auburn",
     name: "Auburn",
     county: "King County",
-    distance: "About 28 miles south of Seattle on I-5",
     blurb:
       "Auburn sits on the widest, flattest floor in the valley. It is the one place we work where access is usually the easy part and the ground is the problem.",
     ground: [
@@ -334,7 +323,6 @@ export const cities: City[] = [
     slug: "federal-way",
     name: "Federal Way",
     county: "King County",
-    distance: "About 23 miles south of Seattle on I-5",
     blurb:
       "Federal Way sits up on the plateau rather than down in a valley, which makes it some of the most predictable digging between here and Tacoma.",
     ground: [
@@ -375,7 +363,6 @@ export const cities: City[] = [
     slug: "puyallup",
     name: "Puyallup",
     county: "Pierce County",
-    distance: "About 35 miles south of Seattle, off I-5 at SR 512",
     blurb:
       "Puyallup splits cleanly between the valley floor and South Hill above it, and the two need such different planning that we quote them as different kinds of job.",
     ground: [
@@ -416,7 +403,6 @@ export const cities: City[] = [
     slug: "lakewood",
     name: "Lakewood",
     county: "Pierce County",
-    distance: "About 40 miles south of Seattle on I-5",
     blurb:
       "Lakewood sits on prairie gravel, which makes it the best-draining ground anywhere we work and a genuinely different job from the valley cities north of it.",
     ground: [
@@ -457,7 +443,6 @@ export const cities: City[] = [
     slug: "lynnwood",
     name: "Lynnwood",
     county: "Snohomish County",
-    distance: "About 18 miles north of Seattle on I-5",
     blurb:
       "Lynnwood is the closest thing to Seattle-style redevelopment north of the ship canal — small older parcels coming down to make room for something denser.",
     ground: [
@@ -498,7 +483,6 @@ export const cities: City[] = [
     slug: "marysville",
     name: "Marysville",
     county: "Snohomish County",
-    distance: "About 40 miles north of Seattle on I-5",
     blurb:
       "Marysville is the far north end of what we cover. Like Olympia, it is far enough that we plan the work in longer stretches rather than short visits.",
     ground: [
