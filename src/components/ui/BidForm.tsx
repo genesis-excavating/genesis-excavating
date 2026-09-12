@@ -26,8 +26,6 @@ const FIELD_BAD = "border-iron focus:border-iron focus:outline-iron";
 
 const LABEL = "type-figure text-xs text-soil-mid";
 
-const HINT = "type-body mt-1 text-xs text-soil-mid/80";
-
 /**
  * US ten digits, formatted as they are typed. Anything pasted in — dots,
  * dashes, a leading +1 — collapses to digits first, so a number copied off a
@@ -209,15 +207,10 @@ export function BidForm() {
             onChange={(e) => set("phone")(e.target.value)}
             onBlur={blur("phone")}
             aria-invalid={errorFor("phone") ? true : undefined}
-            aria-describedby={errorFor("phone") ? "phone-error" : "phone-hint"}
+            aria-describedby={errorFor("phone") ? "phone-error" : undefined}
             className={fieldCls("phone")}
           />
           <FieldError name="phone" msg={errorFor("phone")} />
-          {!errorFor("phone") && (
-            <p id="phone-hint" className={HINT}>
-              Formats itself as you type.
-            </p>
-          )}
         </div>
       </div>
 
@@ -236,15 +229,10 @@ export function BidForm() {
           onChange={(e) => set("email")(e.target.value)}
           onBlur={blur("email")}
           aria-invalid={errorFor("email") ? true : undefined}
-          aria-describedby={errorFor("email") ? "email-error" : "email-hint"}
+          aria-describedby={errorFor("email") ? "email-error" : undefined}
           className={fieldCls("email")}
         />
         <FieldError name="email" msg={errorFor("email")} />
-        {!errorFor("email") && (
-          <p id="email-hint" className={HINT}>
-            The written quote goes here.
-          </p>
-        )}
       </div>
 
       <div>
@@ -257,9 +245,6 @@ export function BidForm() {
             <option key={s.slug}>{s.title}</option>
           ))}
         </select>
-        <p className={HINT}>
-          Pick the closest. We will sort it out on the walk-through.
-        </p>
       </div>
 
       <div>
@@ -275,17 +260,10 @@ export function BidForm() {
           onChange={(e) => set("details")(e.target.value)}
           onBlur={blur("details")}
           aria-invalid={errorFor("details") ? true : undefined}
-          aria-describedby={
-            errorFor("details") ? "details-error" : "details-hint"
-          }
+          aria-describedby={errorFor("details") ? "details-error" : undefined}
           className={fieldCls("details")}
         />
         <FieldError name="details" msg={errorFor("details")} />
-        {!errorFor("details") && (
-          <p id="details-hint" className={HINT}>
-            Access matters more than square footage — say how a machine gets in.
-          </p>
-        )}
       </div>
 
       {state === "error" && (
