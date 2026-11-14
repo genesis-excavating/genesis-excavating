@@ -120,10 +120,6 @@ export function SiteHeader() {
             Service locations
           </Link>
 
-          <Link href="/projects" className={linkCls("/projects")}>
-            Projects
-          </Link>
-
           <Link href="/about" className={linkCls("/about")}>
             About
           </Link>
@@ -192,9 +188,6 @@ export function SiteHeader() {
           <div className="mt-8 flex flex-col gap-3">
             <Link href="/service-areas" className="type-figure py-2">
               Service locations
-            </Link>
-            <Link href="/projects" className="type-figure py-2">
-              Projects
             </Link>
             <Link href="/about" className="type-figure py-2">
               About
