@@ -2,7 +2,7 @@ import { Reviews } from "@/components/home/Reviews";
 import { ServiceViewer } from "@/components/home/ServiceViewer";
 import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
-import { Container, CutRule, Stratum } from "@/components/strata/Stratum";
+import { Container, Stratum } from "@/components/strata/Stratum";
 import { Button } from "@/components/ui/Button";
 import { CallToAction } from "@/components/ui/CallToAction";
 import { addressOneLine, company } from "@/content/company";
@@ -58,26 +58,6 @@ export default function HomePage() {
           />
         </Container>
       </Stratum>
-
-      {/* Full-bleed breather between the service list and the map. Carries the
-          same diagonal boundary as every other band, and the cut rule the
-          scroll-driven moment runs along. */}
-      <section className="stratum-cut relative isolate">
-        <SitePhoto
-          photo={media.massExcavation}
-          sizes="100vw"
-          className="h-[46svh] min-h-64 w-full md:h-[58svh]"
-        />
-        {/* Light now that no headline sits on it — just enough to carry the
-            frame into the dark band underneath. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-soil-deep/70 via-soil-deep/15 to-transparent"
-        />
-        {/* After the photo: both are positioned, so DOM order decides which
-            paints on top and the rule has to come last to be visible. */}
-        <CutRule />
-      </section>
 
       {/* 3. Where we work ---------------------------------------------- */}
       <Stratum tone="deep" rule className="pb-24">
