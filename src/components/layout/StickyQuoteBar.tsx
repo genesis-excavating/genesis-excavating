@@ -75,15 +75,25 @@ export function StickyQuoteBar() {
           : ""
       }`}
     >
-      <Link
-        href="/contact"
-        className="flex items-center justify-center bg-orange px-6 py-4 text-soil-deep active:bg-iron active:text-chalk"
-        style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+      {/*
+        The strip is soil-deep and only the button inside it is orange. A
+        full-bleed orange slab here broke the orange budget, and iOS Safari
+        tints its floating toolbar from whatever colour touches the bottom edge,
+        so the address bar sat in a block of orange.
+      */}
+      <div
+        className="border-t border-chalk/10 bg-soil-deep px-4 pt-3"
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       >
-        <span className="type-figure text-base uppercase tracking-wide">
-          Get a free quote
-        </span>
-      </Link>
+        <Link
+          href="/contact"
+          className="flex w-full items-center justify-center bg-orange px-6 py-3.5 text-soil-deep active:bg-iron active:text-chalk"
+        >
+          <span className="type-figure text-base uppercase tracking-wide">
+            Get a free quote
+          </span>
+        </Link>
+      </div>
     </div>
   );
 }
