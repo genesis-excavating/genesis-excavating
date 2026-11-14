@@ -46,9 +46,6 @@ export default function HomePage() {
           <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
             {home.services.heading}
           </h2>
-          <p className="type-body measure mt-5 text-chalk/80">
-            {home.services.intro}
-          </p>
 
           <ServiceViewer
             services={services.map((s) => ({
@@ -92,12 +89,6 @@ export default function HomePage() {
               </h2>
               <p className="type-body measure mt-5 text-chalk/80">
                 {home.where.body}
-              </p>
-              <p className="type-body mt-6 text-sm text-aggregate">
-                {company.serviceArea.counties
-                  .map((c) => `${c} County`)
-                  .join(", ")}
-                .
               </p>
               <Button href="/service-areas" variant="ghost" className="mt-8">
                 All service areas

@@ -11,8 +11,6 @@ export const home = {
 
   services: {
     heading: "What we do",
-    intro:
-      "Five kinds of work. If a job needs something we do not do, we will say so rather than take it on and sort it out later.",
   },
 
   where: {

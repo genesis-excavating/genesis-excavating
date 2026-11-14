@@ -22,8 +22,7 @@ export default function ServicesPage() {
             What we do
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/80">
-            Five kinds of work, from clearing raw ground through to hauling the
-            last of it away.
+            From clearing raw ground through to hauling the last of it away.
           </p>
         </Container>
       </Stratum>
