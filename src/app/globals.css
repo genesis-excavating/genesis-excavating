@@ -101,12 +101,13 @@
 /* Topographic contour texture: a survey map's elevation lines, faint enough to
    read as ground rather than pattern. public/textures/topo.svg is a periodic
    height field, so it tiles without a seam. Every fifth line is an index
-   contour drawn heavier, as on a real survey sheet. */
+   contour drawn heavier, as on a real survey sheet. Kept at the edge of
+   visibility on purpose: if it reads as a pattern, it is too strong. */
 @utility contour {
   background-image: url("/textures/topo.svg");
   background-size: 1200px 900px;
   background-repeat: repeat;
-  opacity: 0.12;
+  opacity: 0.05;
 }
 
 /* ---------------------------------------------------------------------------
