@@ -39,6 +39,13 @@ export const company = {
     role: "Owner",
   },
 
+  /** Public profiles. Linked from the footer and listed as sameAs in the schema. */
+  profiles: {
+    instagram: "https://www.instagram.com/genesis_exc._dem/",
+    facebook: "https://www.facebook.com/genesisexcdem/",
+    yelp: "https://www.yelp.com/biz/genesis-excavation-and-demolition-tacoma",
+  },
+
   serviceArea: {
     corridor: "Seattle, Tacoma, Everett and Olympia",
     description: "Either side of I-5, from Marysville down to Olympia.",

@@ -16,6 +16,7 @@ export function LocalBusinessSchema() {
     url: company.url,
     telephone: company.phone.e164,
     email: company.email,
+    sameAs: Object.values(company.profiles),
     address: {
       "@type": "PostalAddress",
       streetAddress: company.address.street,

@@ -68,6 +68,26 @@ export function SiteFooter() {
                 </Link>
               </li>
             </ul>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {(
+                [
+                  ["Instagram", company.profiles.instagram],
+                  ["Facebook", company.profiles.facebook],
+                  ["Yelp", company.profiles.yelp],
+                ] as const
+              ).map(([label, href]) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-body text-sm hover:underline"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <p className="type-body mt-4 text-sm text-aggregate">
               {company.serviceArea.description}
             </p>
