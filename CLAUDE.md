@@ -91,9 +91,10 @@ control, not a reveal — the bar is reporting whether it is currently the only
 way to act, and sliding is how it says so without a layout jump. It animates on
 a first scroll, never on page load.
 
-The homepage reviews rotate: one at a time, a crossfade every 7 seconds. It
-pauses on hover, on focus, in a background tab and from its own pause button,
-and never auto-advances under `prefers-reduced-motion`. It is the only thing on
+The homepage reviews are a swipeable strip that also slides on to the next
+review every 7 seconds. It pauses on hover, on focus, on touch, in a background
+tab and from its own pause button, stops for good once the reader swipes, and
+never auto-advances under `prefers-reduced-motion`. It is the only thing on
 the site that moves without the reader doing something, so keep it to that band.
 
 Everything else: no entrance animation, no fade-and-slide-up on section reveal,

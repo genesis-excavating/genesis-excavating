@@ -7,15 +7,19 @@ import type { Review } from "@/content/reviews";
 const INTERVAL_MS = 7000;
 
 /**
- * One review at a time, crossfading to the next every seven seconds.
+ * A sideways strip of reviews: swipe it on a phone, scroll it with a trackpad,
+ * or use the dots. It also slides itself on to the next review every seven
+ * seconds.
  *
- * - Every review sits in the same grid cell, so the block is always as tall as
- *   the longest one and nothing below it jumps when the text changes.
- * - Rotation pauses while the pointer is over it, while anything inside has
- *   focus, while the tab is hidden, and when the reader presses pause. The
- *   pause button is the WCAG 2.2.2 control for content that moves by itself.
- * - Under prefers-reduced-motion it never auto-advances and the swap is
- *   instant; the dots still work.
+ * - Native horizontal scroll with snap points, so swiping is the browser's own
+ *   gesture and feels right on every device. The active review is read back
+ *   from the scroll position, never assumed.
+ * - Auto-advance pauses while the pointer is over it, while anything inside has
+ *   focus, while a finger is on it, while the tab is hidden, and when the
+ *   reader presses pause (the WCAG 2.2.2 control). Once someone swipes, it
+ *   stops advancing on its own — they have taken over.
+ * - Under prefers-reduced-motion it never auto-advances and dot jumps are
+ *   instant rather than smooth.
  * - Stars and dots are chalk. Orange stays in its four permitted places.
  */
 
@@ -47,8 +51,10 @@ export function ReviewCarousel({
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [touching, setTouching] = useState(false);
   const [reduced, setReduced] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,14 +64,37 @@ export function ReviewCarousel({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const rotating = reviews.length > 1 && !reduced && !paused && !hovered && !focused;
+  // Which slide is showing, from the scroll position. Covers swipes,
+  // trackpads, keyboard scrolling and our own scrollTo calls alike.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const onScroll = () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      setIndex(Math.max(0, Math.min(reviews.length - 1, i)));
+    };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => track.removeEventListener("scroll", onScroll);
+  }, [reviews.length]);
+
+  const goTo = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  const rotating =
+    reviews.length > 1 && !reduced && !paused && !hovered && !focused && !touching;
 
   useEffect(() => {
     if (!rotating) return;
     const id = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        setIndex((i) => (i + 1) % reviews.length);
-      }
+      if (document.visibilityState !== "visible") return;
+      const track = trackRef.current;
+      if (!track) return;
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (current + 1) % reviews.length;
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
   }, [rotating, reviews.length]);
@@ -84,25 +113,32 @@ export function ReviewCarousel({
       }}
       className="mt-12 border-t border-chalk/15 pt-8"
     >
-      {/* Polite only when the reader is driving it, so auto-advance is silent. */}
-      <div className="grid" aria-live={rotating ? "off" : "polite"}>
-        {reviews.map((r, i) => {
-          const on = i === index;
-          return (
-            <figure
-              key={r.author}
-              aria-hidden={!on}
-              inert={!on}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${reviews.length}`}
-              className={`[grid-area:1/1] max-w-3xl transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-                on ? "opacity-100" : "opacity-0"
-              }`}
-            >
+      <div
+        ref={trackRef}
+        onTouchStart={() => setTouching(true)}
+        // A swipe is the reader taking over; stop advancing on its own.
+        onTouchEnd={() => {
+          setTouching(false);
+          setPaused(true);
+        }}
+        aria-live={rotating ? "off" : "polite"}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {reviews.map((r, i) => (
+          <figure
+            key={r.author}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${reviews.length}`}
+            className="w-full shrink-0 snap-start snap-always pr-6"
+          >
+            <div className="max-w-3xl">
               <Stars rating={r.rating} />
               <blockquote className="mt-5">
                 {r.body.map((p) => (
-                  <p key={p} className="type-body text-xl leading-relaxed text-chalk/90 md:text-2xl">
+                  <p
+                    key={p}
+                    className="type-body text-xl leading-relaxed text-chalk/90 md:text-2xl"
+                  >
                     &ldquo;{p}&rdquo;
                   </p>
                 ))}
@@ -118,9 +154,9 @@ export function ReviewCarousel({
                   {r.source}
                 </a>
               </figcaption>
-            </figure>
-          );
-        })}
+            </div>
+          </figure>
+        ))}
       </div>
 
       {reviews.length > 1 && (
@@ -141,7 +177,7 @@ export function ReviewCarousel({
             <button
               key={r.author}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Show review ${i + 1} of ${reviews.length}`}
               aria-current={i === index}
               className="group flex h-11 w-8 items-center justify-center"
