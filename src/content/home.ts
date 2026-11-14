@@ -13,9 +13,8 @@ export const home = {
     heading: "What we do",
   },
 
-  where: {
-    heading: "Where we work",
-    body: "We work Seattle, Tacoma, Everett and Olympia, and the King, Pierce, Snohomish and Thurston county ground in between. Most of it is a short enough run that we can walk a site before quoting it.",
+  process: {
+    heading: "How we work",
   },
 
   reviews: {

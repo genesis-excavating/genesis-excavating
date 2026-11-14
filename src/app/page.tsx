@@ -1,11 +1,10 @@
 import { Reviews } from "@/components/home/Reviews";
 import { ServiceViewer } from "@/components/home/ServiceViewer";
-import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { Button } from "@/components/ui/Button";
 import { CallToAction } from "@/components/ui/CallToAction";
 import { addressOneLine, company } from "@/content/company";
+import { about } from "@/content/about";
 import { home } from "@/content/home";
 import { media } from "@/content/media";
 import { services } from "@/content/services";
@@ -59,23 +58,27 @@ export default function HomePage() {
         </Container>
       </Stratum>
 
-      {/* 3. Where we work ---------------------------------------------- */}
-      <Stratum tone="deep" rule className="pb-24">
+      {/* 3. How we work --------------------------------------------- */}
+      {/* The same four steps as /about, from one source, so the two never
+          drift apart. Four columns on desktop, a numbered list on a phone. */}
+      <Stratum tone="chalk" rule className="pb-24">
         <Container>
-          <div className="md:grid md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16">
-            <div>
-              <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
-                {home.where.heading}
-              </h2>
-              <p className="type-body measure mt-5 text-chalk/80">
-                {home.where.body}
-              </p>
-              <Button href="/service-areas" variant="ghost" className="mt-8">
-                All service areas
-              </Button>
-            </div>
-            <CorridorDiagram className="mt-14 md:mt-0" />
-          </div>
+          <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
+            {home.process.heading}
+          </h2>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {about.how.steps.map((item, i) => (
+              <li key={item.step} className="border-t-2 border-soil-deep pt-5">
+                <span className="type-figure text-sm text-soil-mid">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="type-display mt-2 text-xl">{item.step}</h3>
+                <p className="type-body mt-3 text-sm leading-relaxed text-soil-mid">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </Stratum>
 
