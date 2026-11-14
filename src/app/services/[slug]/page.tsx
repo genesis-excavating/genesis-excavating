@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
 import { CallToAction } from "@/components/ui/CallToAction";
-import { cities } from "@/content/cities";
 import { media } from "@/content/media";
 import { serviceBySlug, services } from "@/content/services";
 
@@ -30,9 +29,6 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   const { slug } = await props.params;
   const service = serviceBySlug(slug);
   if (!service) notFound();
-
-  // Cities that call this service out as one of their main needs.
-  const relevant = cities.filter((c) => c.emphasis.includes(service.slug));
 
   return (
     <main>
@@ -89,31 +85,6 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           </div>
         </Container>
       </Stratum>
-
-      {relevant.length > 0 && (
-        <Stratum tone="mid" rule contour className="pb-20">
-          <Container>
-            <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-              Where this comes up
-            </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {relevant.map((city) => (
-                <li key={city.slug}>
-                  <Link
-                    href={`/service-areas/${city.slug}`}
-                    className="block border-t border-chalk/25 pt-4 hover:border-chalk"
-                  >
-                    <span className="type-display text-xl">{city.name}</span>
-                    <span className="type-figure mt-1 block text-xs text-aggregate">
-                      {city.county}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Stratum>
-      )}
 
       <Stratum tone="deep" rule className="pb-20">
         <Container>
