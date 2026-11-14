@@ -107,13 +107,17 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
   use Seattle as a plain map reference instead.
 - No "You deal with Stan" section. `company.owner` is kept for the Business
   Profile but is not rendered.
-- Photography is licensed stock standing in until Stan supplies his own. It must
-  NEVER be captioned, framed, or implied to be Genesis's own work or equipment.
+- Photography is Genesis's own, from Stan's Lightroom album. Alt text and
+  captions describe the work, never a place: a photo is a city page's banner,
+  not a claim the job was in that city, unless Stan has said where it was.
+- Photos showing the phone number (machine decals, vans, branded hoodies) are
+  used on /contact only. Third-party signs and phone numbers are blurred.
 - `/projects` exists, but `projects` in `content/projects.ts` is an EMPTY array
-  and stays empty until Stan supplies photographs of jobs Genesis actually did.
-  The page renders job shapes — the kinds of work and what drives the price —
-  until then. Never put a stock image behind a project title: that invents a
-  track record, and one follow-up question from a GC ends the bid.
+  and stays empty until Stan gives the place, date and scope for a specific
+  job. The page renders job shapes — the kinds of work and what drives the
+  price — until then. Never write a project title, location or scope around a
+  photo on a guess: that invents a track record, and one follow-up question
+  from a GC ends the bid.
 
 ## Hard bans — what makes AI-generated pages recognizable
 - Safety yellow, hazard stripes, hard-hat or gear icons
@@ -173,10 +177,13 @@ with real units. Active voice: "We clear the site," not "site clearing is provid
   source gets re-encoded into every derivative. Leave them as clean as they are
   and tune `quality` instead.
 - Explicit `sizes` on full-bleed images. `placeholder="blur"` everywhere.
-- Sources in `public/images/`, pre-compressed under 400KB each.
+- Sources in `public/images/`, roughly 400KB each. Keep the bytes as delivered
+  where no edit is needed — re-encoding an already-compressed JPEG only adds a
+  generation of artefacts.
 - Never hotlink an external image URL. Record every source URL in `content/media.ts`.
 - Every photo goes through `SitePhoto`, which applies the grading treatment that
-  keeps stock machine colours from breaking the orange budget.
+  keeps yellow and orange machines, silt fence and cones from breaking the
+  orange budget.
 
 ## Quality floor — verify before calling a page done
 - Responsive from 375px, tested with Playwright at 375 / 768 / 1440

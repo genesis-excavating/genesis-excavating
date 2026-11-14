@@ -4,8 +4,8 @@ import type { Photo } from "@/content/media";
 /**
  * Every photograph on the site goes through here.
  *
- * The grading is not decoration. Construction stock is full of safety-yellow
- * and orange machines, and left ungraded they blow the site's orange budget
+ * The grading is not decoration. Real jobsites are full of yellow and orange
+ * machines, silt fence and cones, and left ungraded they blow the site's orange budget
  * before a single CTA is drawn. Desaturating and multiplying the soil tone back
  * over the image pulls machine colour down into the palette, and has the side
  * effect of making photos from different sources look like one shoot.
@@ -50,6 +50,7 @@ export function SitePhoto({
         placeholder="blur"
         sizes={sizes}
         fill
+        style={photo.position ? { objectPosition: photo.position } : undefined}
         className={`object-cover [filter:saturate(0.62)_contrast(1.06)_brightness(0.9)] ${imageClassName}`}
       />
       {/* Pulls the whole frame toward the ground tones. */}
