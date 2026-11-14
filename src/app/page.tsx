@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { ServiceViewer } from "@/components/home/ServiceViewer";
 import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, CutRule, Stratum } from "@/components/strata/Stratum";
@@ -50,27 +49,15 @@ export default function HomePage() {
             {home.services.intro}
           </p>
 
-          {/* A real list with real sub-items, not a grid of identical cards. */}
-          <ul className="mt-14 border-t border-chalk/15">
-            {services.map((s) => (
-              <li key={s.slug} className="border-b border-chalk/15">
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group grid gap-4 py-8 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-10"
-                >
-                  <h3 className="type-display text-2xl group-hover:underline underline-offset-8 md:text-3xl">
-                    {s.title}
-                  </h3>
-                  <div>
-                    <p className="type-body text-chalk/80">{s.blurb}</p>
-                    <p className="type-body mt-3 text-sm text-aggregate">
-                      {s.items.join(" · ").replace(/ · /g, ", ")}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ServiceViewer
+            services={services.map((s) => ({
+              slug: s.slug,
+              title: s.title,
+              blurb: s.blurb,
+              items: s.items,
+              photo: media[s.photo],
+            }))}
+          />
         </Container>
       </Stratum>
 
