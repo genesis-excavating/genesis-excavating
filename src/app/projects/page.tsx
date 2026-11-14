@@ -152,11 +152,9 @@ export default function ProjectsPage() {
                 Photographs go up here as jobs finish
               </h2>
               <p className="type-body measure mt-4 text-chalk/80">
-                Every photograph on this site is licensed stock standing in
-                until there are pictures of our own. None of it is our work and
-                none of it is captioned as though it were. When a job is done
-                and the client is happy for us to show it, it goes here with the
-                scope and what it involved.
+                The photographs on this site are from our own jobs. A job gets
+                written up here once the client is happy for us to show it: the
+                scope, what it involved, and what made it awkward.
               </p>
             </>
           )}

@@ -8,9 +8,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /**
- * Share card. Type-led rather than photographic — we have no photograph of
- * Genesis's own work, and a stock machine on a share card reads as a stock
- * machine. The excavator mark and the trade in full, per the brief.
+ * Share card. Type-led: the excavator mark and the trade in full, per the
+ * brief. A jobsite photo shrunk to a share thumbnail reads as noise.
  *
  * This route prerenders at build time, so the font fetch happens once during
  * the build, not per request.

@@ -3,13 +3,13 @@ import type { MediaKey } from "./media";
 /**
  * Completed work.
  *
- * This array is EMPTY on purpose and must stay that way until Stan supplies
- * photographs of jobs Genesis actually did. Every image in public/images/ is
- * licensed stock of somebody else's machines on somebody else's site — putting
- * one behind a project title would be inventing a track record, which is the
- * one thing this site is built not to do. A general contractor who asks a
- * single follow-up question about a job that did not happen is a lost bid and
- * a lost reputation.
+ * This array is EMPTY on purpose and stays that way until Stan supplies, for a
+ * specific job, the place, the month it finished and the scope. The photos in
+ * public/images/ are Genesis's own, but a photo is not a case study — a title,
+ * location or scope written without Stan's word for it would be inventing a
+ * track record, which is the one thing this site is built not to do. A general
+ * contractor who asks a single follow-up question about a job described wrong
+ * is a lost bid and a lost reputation.
  *
  * Add a real entry and the page switches over on its own: the job shapes below
  * drop to a supporting section and the projects lead.

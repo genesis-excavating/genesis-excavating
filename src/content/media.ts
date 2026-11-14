@@ -15,123 +15,110 @@ import gradedSite from "../../public/images/graded-site.jpg";
 import loadingTruck from "../../public/images/loading-truck.jpg";
 
 /**
- * PLACEHOLDER PHOTOGRAPHY.
+ * Genesis's own jobsite photography, from Stan's Lightroom album (ALBUM below).
  *
- * None of these are Genesis's machines, crews or jobsites. They are CC0 /
- * Public Domain Mark images standing in until Stan supplies his own, and they
- * must never be captioned or implied to be his work. Alt text describes the
- * scene generically for that reason.
+ * The keys are slot names that predate the real photos, so a key describes
+ * where the image is used rather than what is in it — `massExcavation` is the
+ * waterfront teardown, `dozerMound` is a bucket of spoil. Read `alt` for what
+ * is actually in the frame.
  *
- * To swap one in: drop the real file into public/images/ under the same name,
- * update `alt` to describe the actual jobsite, and delete the `credit` entry.
- * No component changes required.
+ * Rules that still hold now the photos are real:
+ * - Alt text and any caption describe the work, never a place. A photo sits on
+ *   a city page as that page's banner, not as a claim the job was in that
+ *   city. If Stan confirms where a job was, move it to that city's page.
+ * - The phone number appears on /contact only. `machineDetail` shows it on the
+ *   machine decal, so that photo is used on /contact and nowhere else.
+ * - Third-party signs and phone numbers in frame are blurred in the source
+ *   (`utilities`, `gradedSite`). Re-export from the album and they come back.
+ * - `projects` in content/projects.ts stays empty until Stan gives the scope,
+ *   place and date for a job. A good photo is not a case study.
+ *
+ * `position` is the object-position for photos cropped into wide banners —
+ * mostly the portrait shots, which would otherwise lose their subject.
  */
+
+const ALBUM = "https://lightroom.adobe.com/shares/b61299c79ae2420c8649735894934234";
+const OWN = "Genesis Excavation & Demolition, own photography";
 
 export type Photo = {
   src: StaticImageData;
   alt: string;
-  /** Provenance. Absent once a real Genesis photo replaces the placeholder. */
-  credit?: { license: string; source: string };
-  /** The shot to replace this with, for the handover list. */
-  wanted: string;
+  /** Provenance — required for every image, own or licensed. */
+  credit: { license: string; source: string };
+  /** CSS object-position when the frame is cropped. Defaults to centre. */
+  position?: string;
 };
 
 export const media = {
   hero: {
     src: heroLoading,
-    alt: "A tracked excavator loading soil into an articulated hauler on a muddy site under an overcast sky.",
-    credit: {
-      license: "Public Domain Mark 1.0",
-      source: "https://www.flickr.com/photos/119122703@N02/53956169417",
-    },
-    wanted: "Wide shot of a Genesis machine mid-swing, dust or mud in the air.",
+    alt: "An excavator digging out a lot beside a brick house, a dump truck backed in from the street to take the spoil, orange fencing along the property line.",
+    credit: { license: OWN, source: ALBUM },
   },
   excavation: {
     src: excavationSite,
-    alt: "An excavator with its bucket lowered beside a pile of excavated soil on an open site.",
-    credit: {
-      license: "CC0 1.0",
-      source: "https://www.rawpixel.com/image/9658215/image-public-domain-construction-photo",
-    },
-    wanted: "A foundation or mass excavation Genesis dug, shot from the spoil pile.",
+    alt: "Looking straight down on an excavated city lot: four foundation footprints formed in the dirt, a mini excavator working, orange silt fence around the edge.",
+    credit: { license: OWN, source: ALBUM },
   },
   demolition: {
     src: demolitionRubble,
-    alt: "An excavator bucket poised over a pile of broken concrete behind site fencing.",
-    credit: {
-      license: "CC0 1.0",
-      source: "https://commons.wikimedia.org/w/index.php?curid=126216115",
-    },
-    wanted: "A structure Genesis took down — ideally a before and after pair.",
+    alt: "Aerial view of a hillside house half torn down, an excavator working in the debris, neighbouring houses and fencing left untouched.",
+    credit: { license: OWN, source: ALBUM },
   },
   sitePrep: {
     src: sitePrepCleared,
-    alt: "Cleared ground with stumps and rock, a haul truck working at the edge of standing timber.",
-    credit: {
-      license: "Public Domain Mark 1.0",
-      source: "https://www.flickr.com/photos/119122703@N02/53957385379",
-    },
-    wanted: "A lot Genesis cleared, showing the finished pad.",
+    alt: "Aerial view of an overgrown residential lot being cleared, an excavator pulling out brush beside the old driveway.",
+    credit: { license: OWN, source: ALBUM },
   },
   utilities: {
     src: utilitiesTrench,
-    alt: "A compact excavator cutting a narrow utility trench across open ground.",
-    credit: {
-      license: "Public Domain Mark 1.0",
-      source: "https://www.flickr.com/photos/41284017@N08/52369361361",
-    },
-    wanted: "An open trench with pipe bedded, before backfill.",
+    alt: "A utility trench cut along a road edge, green sewer pipe laid out beside it, a mini excavator and crew working behind traffic cones.",
+    credit: { license: OWN, source: ALBUM },
   },
   hauling: {
     src: haulingRoad,
-    alt: "A loaded haul truck on a wet gravel road between stands of conifer.",
-    credit: {
-      license: "Public Domain Mark 1.0",
-      source: "https://www.flickr.com/photos/119122703@N02/53957385379",
-    },
-    wanted: "Genesis's truck loaded, or material being placed on a site.",
+    alt: "An excavator loading broken concrete into a dump truck on a lot being cleared, a worker raking the ground behind.",
+    credit: { license: OWN, source: ALBUM },
   },
   machineDetail: {
     src: machineDetail,
-    alt: "The bucket and cab of a tracked excavator at close range, dust hanging in the air.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Nitty_gritty_and_deployment_ready_(5921581).jpg" },
-    wanted: "One of Stan's machines shot low and close, filling the frame.",
+    alt: "The Genesis Excavation & Demolition decal on the side of a yellow tracked excavator.",
+    credit: { license: OWN, source: ALBUM },
+    position: "50% 54%",
   },
   massExcavation: {
     src: massExcavation,
-    alt: "A dozer and haul trucks working a wide bench of broken rock and soil.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Assignment-_48-DPA-N_OSM_IL_10-18-05)_Office_of_Surface_Mining.jpg" },
-    wanted: "A mass excavation Genesis dug, wide enough to show the scale.",
+    alt: "An excavator tearing down a house above the water, loading the debris straight into a container beside it.",
+    credit: { license: OWN, source: ALBUM },
+    position: "50% 12%",
   },
   dozerMound: {
     src: dozerMound,
-    alt: "A dozer on a mound of freshly turned earth, standing conifers behind it.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Latvian_and_US_Engineers_Level_Up_Joint_Capabilities.jpg" },
-    wanted: "A wooded lot Genesis cleared, showing the finished pad.",
+    alt: "An excavator bucket heaped with brown spoil, the operator in the cab behind it.",
+    credit: { license: OWN, source: ALBUM },
+    position: "50% 58%",
   },
   clearingForest: {
     src: clearingForest,
-    alt: "Two dozers working along the edge of standing timber, cleared ground and root balls in front of them.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Latvian_and_US_Engineers_Level_Up_Joint_Capabilities.jpg" },
-    wanted: "Clearing and grubbing on one of Stan's jobs.",
+    alt: "An excavator with a thumb attachment clearing brush and old fencing off a lot, a worker in a hi-vis vest watching from the side.",
+    credit: { license: OWN, source: ALBUM },
+    position: "50% 40%",
   },
   groundCut: {
     src: groundCut,
-    alt: "A cut face of excavated ground showing the layers of soil and rock beneath the surface.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:A_view_of_Hoover_Creek_awaiting_excavation.jpg" },
-    wanted: "An open cut on a Genesis job, shot square to the face.",
+    alt: "A mini excavator cutting a deep, narrow trench along the side of a house, the spoil piled on the far bank.",
+    credit: { license: OWN, source: ALBUM },
+    position: "50% 27%",
   },
   gradedSite: {
     src: gradedSite,
-    alt: "A large urban site excavated and graded, a haul road curving through it, city buildings behind.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Columbus_City_Center_Mall_construction_-_DPLA.jpg" },
-    wanted: "A city-lot excavation Genesis dug, shot from above if possible.",
+    alt: "Aerial view of a cleared commercial lot behind a new building, a trench cut to the road with pipe staged beside it.",
+    credit: { license: OWN, source: ALBUM },
   },
   loadingTruck: {
     src: loadingTruck,
-    alt: "An excavator loading a dump truck on open ground cut down to subsoil.",
-    credit: { license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Fort_Stewart-Hunter_Army_Airfield_construction.jpg" },
-    wanted: "Genesis loading out, spoil leaving the site.",
+    alt: "Looking down on an excavator breaking through the roof of a house, the debris pulled out across the back deck.",
+    credit: { license: OWN, source: ALBUM },
   },
 } as const satisfies Record<string, Photo>;
 
