@@ -99,15 +99,17 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
 - NO licence number, UBI, bond, insurance carrier, equipment list, crew size, or
   years in business anywhere on the site. We do not have them. Write copy that
   never depends on a number we cannot verify.
-- There are no completed jobs to show. Never imply a track record. Lean on scope
-  of work and service area. Do NOT write copy that advertises the company as new
+- There are no written-up jobs to show. Never invent a track record. Lean on scope
+  of work and service area. The one exception is customer reviews in
+  `content/reviews.ts`: real, quoted accurately, credited as on the listing,
+  linked to it, undated, and never marked up as Review/AggregateRating schema. Do NOT write copy that advertises the company as new
   or small — that was cut; state what the work is, not how young the outfit is.
 - The word "yard" appears nowhere in site copy. The 1st Ave S address is
   published on /contact and in the LocalBusiness schema and that is all — no
   depot, no "we are based here", no distances measured from it. City distances
   use Seattle as a plain map reference instead.
 - No "You deal with Stan" section. `company.owner` is kept for the Business
-  Profile but is not rendered.
+  Profile but is not rendered. Reviews that name Stan are quoted as written.
 - Photography is Genesis's own, from Stan's Lightroom album. Alt text and
   captions describe the work, never a place: a photo is a city page's banner,
   not a claim the job was in that city, unless Stan has said where it was.

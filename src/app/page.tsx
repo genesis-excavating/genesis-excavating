@@ -1,3 +1,4 @@
+import { Reviews } from "@/components/home/Reviews";
 import { ServiceViewer } from "@/components/home/ServiceViewer";
 import { CorridorDiagram } from "@/components/media/CorridorDiagram";
 import { SitePhoto } from "@/components/media/SitePhoto";
@@ -106,6 +107,9 @@ export default function HomePage() {
           </div>
         </Container>
       </Stratum>
+
+      {/* Reviews ---------------------------------------------------- */}
+      <Reviews />
 
       {/* 4. Contact ----------------------------------------------------- */}
       <Stratum tone="chalk" rule className="pb-24">

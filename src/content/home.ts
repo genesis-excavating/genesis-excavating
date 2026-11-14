@@ -20,6 +20,10 @@ export const home = {
     body: "We work Seattle, Tacoma, Everett and Olympia, and the King, Pierce, Snohomish and Thurston county ground in between. Most of it is a short enough run that we can walk a site before quoting it.",
   },
 
+  reviews: {
+    heading: "What clients say",
+  },
+
   contact: {
     heading: "Get a free quote",
     body: "Tell us what the site is, what has to come out, and when you need it clear. If it is something we should not be doing, we will tell you that too.",
