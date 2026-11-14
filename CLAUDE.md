@@ -84,8 +84,9 @@ ONE orchestrated moment on the site: scrolling past the hero drives a horizontal
 cut line down the page while strata bands shift. Native CSS scroll-driven
 animation, no library.
 
-The mobile quote bar is the one other moving part: it slides up when no in-page
-CTA is on screen and retreats when one comes back. That is a state change in a
+The mobile quote bar is the one other moving part: it slides up once the reader
+has scrolled half a screen and no in-page CTA is on screen, and retreats when one
+comes back or they return to the top. That is a state change in a
 control, not a reveal — the bar is reporting whether it is currently the only
 way to act, and sliding is how it says so without a layout jump. It animates on
 a first scroll, never on page load.

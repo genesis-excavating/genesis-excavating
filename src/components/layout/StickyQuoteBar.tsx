@@ -8,9 +8,12 @@ import { useEffect, useState } from "react";
  * Mobile only. The persistent call to action, and the fallback for the stretch
  * of a page where the in-page one has scrolled away.
  *
- * It stays down while any `data-quote-anchor` (a CallToAction) is on screen and
- * slides up once none are, so no screen ever shows two quote buttons competing
- * for the same tap. On a page with no CTA at all it simply sits there.
+ * It comes up only once BOTH hold: the reader has scrolled at least half a
+ * screen, and no `data-quote-anchor` (a CallToAction) is on screen. The scroll
+ * threshold keeps it off a page that has just opened — nobody needs a sticky
+ * button before they have read anything — and the anchor check means no screen
+ * ever shows two quote buttons competing for the same tap. Scrolling back to
+ * the top puts it away again.
  *
  * Hidden outright on /contact: a button pointing at the page you are already
  * reading is noise, and it would sit on top of the form's submit button.
@@ -39,24 +42,40 @@ export function StickyQuoteBar() {
       );
     };
 
+    // Half a screen of scrolling before the bar is allowed up at all.
+    const scrolledEnough = () => window.scrollY > window.innerHeight * 0.5;
+    let scrolled = scrolledEnough();
+
     // One observer across every CTA; the bar is down while any of them shows.
     const anchors = document.querySelectorAll("[data-quote-anchor]");
     const visible = new Set<Element>();
+    const update = () => place(scrolled && visible.size === 0);
+
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) visible.add(entry.target);
         else visible.delete(entry.target);
       }
-      place(visible.size === 0);
+      update();
     });
     anchors.forEach((anchor) => io.observe(anchor));
 
-    // Nothing to defer to on a page with no CTA, so put the bar up directly.
-    const emptyRaf =
-      anchors.length === 0 ? requestAnimationFrame(() => place(true)) : 0;
+    // Only re-place when the threshold is actually crossed, not on every frame.
+    const onScroll = () => {
+      const next = scrolledEnough();
+      if (next !== scrolled) {
+        scrolled = next;
+        update();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // A page with no CTA never fires the observer, so place the bar once here.
+    const emptyRaf = anchors.length === 0 ? requestAnimationFrame(update) : 0;
 
     return () => {
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(armRaf);
       cancelAnimationFrame(emptyRaf);
     };
