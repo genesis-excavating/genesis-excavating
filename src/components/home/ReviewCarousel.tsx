@@ -7,9 +7,10 @@ import type { Review } from "@/content/reviews";
 const INTERVAL_MS = 7000;
 
 /**
- * A sideways strip of reviews: swipe it on a phone, scroll it with a trackpad,
- * or use the dots. It also slides itself on to the next review every seven
- * seconds.
+ * Review cards in a sideways strip: swipe it on a phone, scroll it with a
+ * trackpad, or use the dots. When the cards do not all fit, it also slides
+ * itself on to the next one every seven seconds; when they do (two cards on a
+ * desktop), it is just a row of cards with no controls and no motion.
  *
  * - Native horizontal scroll with snap points, so swiping is the browser's own
  *   gesture and feels right on every device. The active review is read back
@@ -40,6 +41,20 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+/** Index of the card whose left edge is closest to the track's. */
+function nearest(track: HTMLElement) {
+  let best = 0;
+  let bestDist = Infinity;
+  Array.from(track.children).forEach((el, i) => {
+    const d = Math.abs((el as HTMLElement).offsetLeft - track.offsetLeft - track.scrollLeft);
+    if (d < bestDist) {
+      bestDist = d;
+      best = i;
+    }
+  });
+  return best;
+}
+
 export function ReviewCarousel({
   reviews,
   sourceUrl,
@@ -53,6 +68,7 @@ export function ReviewCarousel({
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [overflows, setOverflows] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -69,22 +85,28 @@ export function ReviewCarousel({
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const onScroll = () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      setIndex(Math.max(0, Math.min(reviews.length - 1, i)));
-    };
+    const onScroll = () => setIndex(nearest(track));
+    // Controls and auto-advance only exist when the cards do not all fit.
+    const measure = () => setOverflows(track.scrollWidth > track.clientWidth + 1);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
     track.addEventListener("scroll", onScroll, { passive: true });
-    return () => track.removeEventListener("scroll", onScroll);
+    return () => {
+      ro.disconnect();
+      track.removeEventListener("scroll", onScroll);
+    };
   }, [reviews.length]);
 
-  const goTo = (i: number) => {
+  const goTo = (i: number, smooth = !reduced) => {
     const track = trackRef.current;
-    if (!track) return;
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+    const card = track?.children[i] as HTMLElement | undefined;
+    if (!track || !card) return;
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: smooth ? "smooth" : "auto" });
   };
 
   const rotating =
-    reviews.length > 1 && !reduced && !paused && !hovered && !focused && !touching;
+    overflows && !reduced && !paused && !hovered && !focused && !touching;
 
   useEffect(() => {
     if (!rotating) return;
@@ -92,11 +114,13 @@ export function ReviewCarousel({
       if (document.visibilityState !== "visible") return;
       const track = trackRef.current;
       if (!track) return;
-      const current = Math.round(track.scrollLeft / track.clientWidth);
-      const next = (current + 1) % reviews.length;
-      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+      // At the end of the strip, wrap to the first card.
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      goTo(atEnd ? 0 : nearest(track) + 1, true);
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
+    // goTo is stable enough here; re-arming on every render would reset the timer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rotating, reviews.length]);
 
   return (
@@ -111,7 +135,7 @@ export function ReviewCarousel({
       onBlur={(e) => {
         if (!rootRef.current?.contains(e.relatedTarget as Node)) setFocused(false);
       }}
-      className="mt-12 border-t border-chalk/15 pt-8"
+      className="mt-12"
     >
       <div
         ref={trackRef}
@@ -122,29 +146,29 @@ export function ReviewCarousel({
           setPaused(true);
         }}
         aria-live={rotating ? "off" : "polite"}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {reviews.map((r, i) => (
           <figure
             key={r.author}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${reviews.length}`}
-            className="w-full shrink-0 snap-start snap-always pr-6"
+            // Square, bordered, flat: a panel, not a rounded card with a shadow.
+            // On a phone the next card peeks in from the edge to say "swipe".
+            className="flex w-[86%] shrink-0 snap-start flex-col border border-chalk/15 bg-chalk/[0.03] p-6 sm:w-[70%] md:w-[calc(50%-0.75rem)] md:p-8"
           >
-            <div className="max-w-3xl">
-              <Stars rating={r.rating} />
-              <blockquote className="mt-5">
-                {r.body.map((p) => (
-                  <p
-                    key={p}
-                    className="type-body text-xl leading-relaxed text-chalk/90 md:text-2xl"
-                  >
-                    &ldquo;{p}&rdquo;
-                  </p>
-                ))}
-              </blockquote>
-              <figcaption className="type-figure mt-6 text-sm text-aggregate">
-                {r.author}, on{" "}
+            <Stars rating={r.rating} />
+            <blockquote className="mt-5 flex-1">
+              {r.body.map((p) => (
+                <p key={p} className="type-body text-lg leading-relaxed text-chalk/90">
+                  &ldquo;{p}&rdquo;
+                </p>
+              ))}
+            </blockquote>
+            <figcaption className="mt-8 border-t border-chalk/10 pt-5">
+              <span className="type-display block text-base">{r.author}</span>
+              <span className="type-body mt-1 block text-sm text-aggregate">
+                Review on{" "}
                 <a
                   href={sourceUrl}
                   target="_blank"
@@ -153,14 +177,14 @@ export function ReviewCarousel({
                 >
                   {r.source}
                 </a>
-              </figcaption>
-            </div>
+              </span>
+            </figcaption>
           </figure>
         ))}
       </div>
 
-      {reviews.length > 1 && (
-        <div className="-ml-3 mt-8 flex items-center gap-1">
+      {overflows && (
+        <div className="-ml-3 mt-6 flex items-center gap-1">
           {!reduced && (
             <button
               type="button"
