@@ -116,7 +116,7 @@ export default function StyleguidePage() {
           CUT EDGE + ORANGE LINE
         </h2>
         <div className="mt-4">
-          <div className="h-40 bg-soil-mid contour" />
+          <div className="relative h-40 bg-soil-mid"><div className="contour absolute inset-0" /></div>
           <div className="stratum-cut relative bg-chalk">
             <svg
               className="absolute inset-x-0 top-0 text-orange"

@@ -145,21 +145,38 @@ export function SiteHeader() {
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            {mobileOpen ? (
-              <path d="M6 6 L22 22 M22 6 L6 22" stroke="currentColor" strokeWidth="2" />
-            ) : (
-              <path d="M4 9h20M4 15h20M4 21h20" stroke="currentColor" strokeWidth="2" />
-            )}
-          </svg>
+          {/* Three bars that fold into a cross, so the toggle shows its state
+              change rather than swapping one icon for another. */}
+          <span aria-hidden="true" className="relative block h-7 w-7">
+            {[
+              mobileOpen ? "top-[13px] rotate-45" : "top-[8px]",
+              mobileOpen ? "top-[13px] opacity-0" : "top-[13px]",
+              mobileOpen ? "top-[13px] -rotate-45" : "top-[18px]",
+            ].map((pos, i) => (
+              <span
+                key={i}
+                className={`absolute left-1 h-0.5 w-5 bg-current transition-[top,transform,opacity] duration-300 ease-out motion-reduce:transition-none ${pos}`}
+              />
+            ))}
+          </span>
         </button>
       </div>
 
       {/* Mobile panel --------------------------------------------------- */}
-      {mobileOpen && (
+      {/* Always mounted so it can animate both ways. The grid-rows 0fr/1fr
+          pair transitions to the panel's real height without measuring it;
+          `inert` takes the closed panel out of the tab order and the
+          accessibility tree. */}
+      <div
+        inert={!mobileOpen}
+        className={`grid lg:hidden transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+          mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
         <nav
           id="mobile-nav"
-          className="max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain border-t border-chalk/15 bg-soil-deep px-6 pb-8 lg:hidden"
+          className="max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain border-t border-chalk/15 bg-soil-deep px-6 pb-8"
         >
           <p className="type-figure mt-6 text-xs text-aggregate">SERVICES</p>
           {services.map((s) => (
@@ -190,7 +207,8 @@ export function SiteHeader() {
             </Button>
           </div>
         </nav>
-      )}
+        </div>
+      </div>
     </header>
   );
 }

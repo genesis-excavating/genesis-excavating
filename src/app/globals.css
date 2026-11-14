@@ -98,13 +98,15 @@
   clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
 }
 
-/* Low-contrast contour texture. soil-mid bands only, per the brief. */
+/* Topographic contour texture: a survey map's elevation lines, faint enough to
+   read as ground rather than pattern. public/textures/topo.svg is a periodic
+   height field, so it tiles without a seam. Every fifth line is an index
+   contour drawn heavier, as on a real survey sheet. */
 @utility contour {
-  background-image: repeating-linear-gradient(
-    -1.4deg,
-    transparent 0 13px,
-    color-mix(in srgb, var(--color-aggregate) 7%, transparent) 13px 14px
-  );
+  background-image: url("/textures/topo.svg");
+  background-size: 1200px 900px;
+  background-repeat: repeat;
+  opacity: 0.12;
 }
 
 /* ---------------------------------------------------------------------------
