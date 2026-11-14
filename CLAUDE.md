@@ -191,7 +191,7 @@ with real units. Active voice: "We clear the site," not "site clearing is provid
 - Visible keyboard focus on every interactive element
 - Real alt text on every image
 - Lighthouse performance and accessibility both 90+
-- Sticky "Get a free quote" button on mobile, every route except /contact. It
+- Sticky "Get a free quote" button on mobile, every route except / and /contact. It
   hides while any `data-quote-anchor` (a `CallToAction`) is on screen, so no
   screen ever carries two quote buttons. New CTAs get that attribute for free
   by going through `CallToAction` rather than a bare `Button`.

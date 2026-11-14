@@ -40,7 +40,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. What we do ------------------------------------------------- */}
-      <Stratum tone="mid" rule contour className="pb-24">
+      <Stratum tone="deep" rule contour className="pb-24">
         <Container>
           <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
             {home.services.heading}

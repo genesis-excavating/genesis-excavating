@@ -15,12 +15,15 @@ import { useEffect, useState } from "react";
  * ever shows two quote buttons competing for the same tap. Scrolling back to
  * the top puts it away again.
  *
- * Hidden outright on /contact: a button pointing at the page you are already
- * reading is noise, and it would sit on top of the form's submit button.
+ * Hidden outright on /contact, where a button pointing at the page you are
+ * already reading is noise and would sit on the form's submit button, and on
+ * the homepage, which carries its own quote buttons in the hero and at the end.
  *
  * The safe-area padding keeps it clear of the iOS home indicator; the footer
  * carries matching bottom padding so the bar never covers the last line.
  */
+const HIDDEN_ON = new Set(["/", "/contact"]);
+
 export function StickyQuoteBar() {
   const pathname = usePathname();
   const [shown, setShown] = useState(false);
@@ -30,8 +33,10 @@ export function StickyQuoteBar() {
    */
   const [armed, setArmed] = useState(false);
 
+  const hidden = HIDDEN_ON.has(pathname);
+
   useEffect(() => {
-    if (pathname === "/contact") return;
+    if (hidden) return;
 
     let armRaf = 0;
     const place = (next: boolean) => {
@@ -79,9 +84,9 @@ export function StickyQuoteBar() {
       cancelAnimationFrame(armRaf);
       cancelAnimationFrame(emptyRaf);
     };
-  }, [pathname]);
+  }, [pathname, hidden]);
 
-  if (pathname === "/contact") return null;
+  if (hidden) return null;
 
   return (
     <div
