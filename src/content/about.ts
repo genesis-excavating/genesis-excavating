@@ -13,56 +13,56 @@ import type { MediaKey } from "./media";
 export const about = {
   metaTitle: "About Genesis Excavation & Demolition",
   metaDescription:
-    "Excavation, demolition and site prep from Everett to Olympia. Straight answers before the job, clean ground after it.",
+    "About Genesis Excavation & Demolition: excavation, demolition, site preparation and hauling for contractors and property owners from Everett to Olympia.",
 
   hero: {
-    headline: "Straight answers, clean ground",
-    sub: "We dig, demolish and haul for builders, developers and homeowners from Everett down to Olympia. You find out what the job involves before we start, and the site is ready for whoever comes next when we leave.",
+    headline: "About us",
+    sub: "Genesis Excavation & Demolition handles excavation, demolition, site preparation and hauling for contractors, developers and property owners from Everett to Olympia.",
   },
 
   photo: "dozerMound" as MediaKey,
 
   expect: {
-    heading: "What working with us is like",
+    heading: "Why clients hire us",
     items: [
       {
-        title: "You hear back",
+        title: "Responsive",
         body: "Send us the site and you get a reply, not a voicemail loop. If it is not work we should take on, we say so straight away so you can move on.",
       },
       {
-        title: "We work from your plans",
+        title: "Built to plan",
         body: "Footings, pads and trenches go in at the dimensions and grades on the drawings, so the inspection is a formality and nobody pays for fill to put back what was over-dug.",
       },
       {
-        title: "We leave it ready",
+        title: "Clean handover",
         body: "Debris hauled, backfill compacted, erosion control in place. The next trade starts on ground they can build on, not on our cleanup.",
       },
     ],
   },
 
   how: {
-    heading: "How a job runs",
+    heading: "Our process",
     steps: [
       {
-        step: "You get in touch",
+        step: "Contact us",
         body: "Tell us where the site is and what has to happen to it. A few photos help. If it is not our kind of job, we tell you then rather than after a week of waiting.",
       },
       {
-        step: "We look at the site",
+        step: "Site visit",
         body: "Ground around Puget Sound changes over short distances, and access decides more of the price than square footage does. Seeing it first means pricing it once.",
       },
       {
-        step: "You get a written number",
+        step: "Written quote",
         body: "What is included and what is not. The things that usually become change orders — stumps, buried debris, unexpected depth — are called out up front.",
       },
       {
-        step: "We do the work",
+        step: "The work",
         body: "Erosion control first, the dig in the right order, backfill compacted rather than pushed back in, and the site left clean.",
       },
     ],
   },
 
   cta: {
-    heading: "Tell us about your site",
+    heading: "Request a quote",
   },
 } as const;

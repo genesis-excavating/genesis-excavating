@@ -17,7 +17,7 @@ export default function AboutPage() {
     <main>
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
-          <h1 className="type-display max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)]">
+          <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
             {about.hero.headline}
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">{about.hero.sub}</p>
