@@ -103,8 +103,10 @@ no hover lift on cards. Motion only in response to a click, a tap, or a control
 changing state. Respect `prefers-reduced-motion` — both moments do.
 
 ## Honesty constraints — these are not style preferences
-- NO licence number, UBI, bond, insurance carrier, equipment list, crew size, or
-  years in business anywhere on the site. We do not have them. Write copy that
+- NO licence number, UBI, insurance carrier, equipment list, crew size, or
+  years in business anywhere on the site. We do not have them. The one exception
+  is the plain line "Licensed, bonded & insured" in the homepage trust strip,
+  which is Stan's own claim from his machine decal. Write copy that
   never depends on a number we cannot verify.
 - There are no written-up jobs to show. Never invent a track record. Lean on scope
   of work and service area. The one exception is customer reviews in

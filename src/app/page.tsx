@@ -36,6 +36,17 @@ export default function HomePage() {
             {home.hero.sub}
           </p>
           <CallToAction className="mt-10" />
+          {/* Separated by thin rules, not middle dots. */}
+          <ul className="mt-8 flex flex-col gap-y-1.5 text-sm text-chalk/85 sm:flex-row sm:flex-wrap">
+            {home.hero.trust.map((item) => (
+              <li
+                key={item}
+                className="type-figure sm:border-l sm:border-chalk/30 sm:px-4 sm:first:border-l-0 sm:first:pl-0"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
