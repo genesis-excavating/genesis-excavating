@@ -1,5 +1,5 @@
 import { company } from "@/content/company";
-import { cities } from "@/content/cities";
+import { cities, otherAreas } from "@/content/cities";
 import { services } from "@/content/services";
 
 /**
@@ -30,7 +30,7 @@ export function LocalBusinessSchema() {
       latitude: company.address.lat,
       longitude: company.address.lng,
     },
-    areaServed: cities.map((c) => ({
+    areaServed: [...cities, ...otherAreas].map((c) => ({
       "@type": "City",
       name: c.name,
       containedInPlace: { "@type": "AdministrativeArea", name: c.county },

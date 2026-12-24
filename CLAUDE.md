@@ -143,20 +143,27 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
 
 ## SEO
 - One page per service at /services/[slug]
-- City pages at /service-areas/[city]. Seattle, Tacoma, Everett and Olympia are
-  `featured: true` and carry the nav, the footer and the top of the hub. Every
-  other city is hub-and-sitemap only — a nav or footer menu listing a dozen city
-  names is a keyword block wherever it sits.
-- Each city page must be 60–70% unique content. Never a template with the city
-  name swapped — that is doorway abuse under Google's spam policy and gets pages
-  deindexed. If there is no real local content for a city, do not create the page.
+- City pages at /service-areas/[city] exist for four cities only: Seattle,
+  Tacoma, Everett and Olympia. All four follow one plain format (opening line,
+  three paragraphs on the ground, four areas, common scopes, CTA), written in
+  the commercial voice and not neighbourhood-by-neighbourhood detail.
+- Every other city covered (Marysville, Lynnwood, Renton, Kent, Federal Way,
+  Auburn, Puyallup, Lakewood) is `otherAreas` in `content/cities.ts`: named once
+  in the hub's "Also serving" line and in the schema's `areaServed`, with no page.
+  Their old URLs 301 to /service-areas via `retiredCitySlugs` in next.config.ts.
+  Not in the nav or footer — a menu listing a dozen city names is a keyword block.
+- The ground and area text on each city page is that city's own. Never a
+  template with only the city name swapped — Google's spam policy names
+  "pages targeted at specific regions or cities that funnel users to one page"
+  as doorway abuse. If there is no real local content for a city, it goes in
+  `otherAreas` rather than getting a page.
 - Regional facts that apply to every city (asbestos survey before demolition)
   live ONCE on the demolition service page and are linked, never restated per city.
 - The nav item is one plain link labelled "Service locations" pointing at the
   hub — no dropdown of city names. The hub ranks and explains them instead.
-- Adding a city means writing its ground, its neighbourhoods and its own banner
-  photo in `content/cities.ts`. If there is nothing specific to say about the
-  ground or the access there, that city does not get a page.
+- Promoting a city to a page means writing its ground, four areas and its own
+  banner photo in `content/cities.ts`, then removing it from `otherAreas` and
+  `retiredCitySlugs`.
 - LocalBusiness schema with consistent NAP: Genesis Excavation & Demolition,
   8445 1st Ave S, Seattle WA 98108, (253) 232-8481
 - Unique title tag under 60 chars and unique meta description per page

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { retiredCitySlugs } from "./src/content/cities";
+
 const nextConfig: NextConfig = {
   // Keeps the dev badge out of Playwright screenshots used for design review.
   devIndicators: false,
@@ -15,6 +17,15 @@ const nextConfig: NextConfig = {
     // under a 38% soil-deep multiply and a desaturation filter, so compression
     // artefacts are invisible and it buys back most of the mobile LCP.
     qualities: [62, 75],
+  },
+  // These cities had their own pages until they were folded into the hub's
+  // "Also serving" list. Permanent redirects keep any links and rankings.
+  async redirects() {
+    return retiredCitySlugs.map((slug) => ({
+      source: `/service-areas/${slug}`,
+      destination: "/service-areas",
+      permanent: true,
+    }));
   },
 };
 

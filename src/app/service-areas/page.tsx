@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
-import { citiesNorthToSouth } from "@/content/cities";
+import { citiesNorthToSouth, otherAreas } from "@/content/cities";
 import { company } from "@/content/company";
 import { media } from "@/content/media";
 
@@ -77,6 +77,23 @@ export default function ServiceAreasPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-10">
+            <h2 className="type-display text-2xl md:text-3xl">
+              Also serving
+            </h2>
+            <div>
+              <p className="type-body measure text-soil-mid">
+                We take on projects throughout the corridor between the cities
+                above, including {[...otherAreas]
+                  .sort((a, b) => a.mile - b.mile)
+                  .map((a) => a.name)
+                  .join(", ")
+                  .replace(/, ([^,]*)$/, " and $1")}
+                .
+              </p>
+            </div>
+          </div>
         </Container>
       </Stratum>
     </main>
