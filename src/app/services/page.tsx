@@ -22,8 +22,10 @@ export default function ServicesPage() {
             Our services
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/80">
-            Comprehensive heavy civil and site construction for public agencies,
-            municipalities, general contractors and developers.
+            Demolition, earthwork, site development, utility installation and
+            trucking for public agencies, municipalities, general contractors
+            and developers. Each service is available as a standalone scope or
+            combined under one contract.
           </p>
         </Container>
       </Stratum>

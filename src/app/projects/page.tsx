@@ -9,7 +9,7 @@ import { jobShapes, projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "The kinds of excavation and demolition jobs Genesis takes on around Puget Sound, and what actually decides the price on each.",
+    "The demolition, excavation, site development and utility work Genesis delivers in Western Washington, and the conditions that drive cost on each.",
   alternates: { canonical: "/projects" },
 };
 
@@ -21,12 +21,12 @@ export default function ProjectsPage() {
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
-            {hasWork ? "Work" : "The jobs we take on"}
+            {hasWork ? "Projects" : "Project types"}
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
             {hasWork
-              ? "Jobs we have finished, what each one involved, and what made it awkward."
-              : "Genesis has not finished a job we can photograph yet, so there is nothing here pretending to be one. What is here is the work itself — the situations we get called to, and what actually moves the number on each."}
+              ? "Completed work, the scope delivered on each, and the site conditions it was planned around."
+              : "The types of project we deliver for agencies, general contractors and developers, and the site conditions that drive scope, schedule and cost on each."}
           </p>
         </Container>
       </Stratum>
@@ -97,14 +97,14 @@ export default function ProjectsPage() {
       >
         <Container>
           <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-            {hasWork ? "The kinds of jobs we take on" : "Six shapes of job"}
+            {hasWork ? "Project types" : "Six common project types"}
           </h2>
           <p
             className={`type-body measure mt-4 ${hasWork ? "text-chalk/80" : "text-soil-mid"}`}
           >
-            Most of what we do falls into one of these. The list under each is
-            what we look at when we price it, so you can tell from here whether
-            we understand your site.
+            Most of our work falls into one of these categories. Under each are
+            the conditions we assess during bid review, because they set the
+            method, the schedule and the price.
           </p>
 
           <div className="mt-12 border-t border-current/15">
@@ -125,7 +125,7 @@ export default function ProjectsPage() {
                   <p
                     className={`type-figure mt-5 text-xs ${hasWork ? "text-aggregate" : "text-soil-mid"}`}
                   >
-                    WHAT DECIDES THE PRICE
+                    WHAT DRIVES COST
                   </p>
                   <ul className="mt-2">
                     {shape.drivers.map((driver) => (
@@ -149,22 +149,22 @@ export default function ProjectsPage() {
           {!hasWork && (
             <>
               <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-                Photographs go up here as jobs finish
+                Project write-ups
               </h2>
               <p className="type-body measure mt-4 text-chalk/80">
-                The photographs on this site are from our own jobs. A job gets
-                written up here once the client is happy for us to show it: the
-                scope, what it involved, and what made it awkward.
+                The photographs on this site are of our own work. Projects are
+                published here with the owner&apos;s approval, with the scope
+                delivered and the conditions it was planned around.
               </p>
             </>
           )}
           <div className={hasWork ? "" : "mt-12 border-t border-chalk/15 pt-10"}>
             <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-              Have a similar project?
+              Have a project out to bid?
             </h2>
             <p className="type-body measure mt-4 text-chalk/80">
-              Send us the scope, plans or bid documents and we will get back to
-              you to discuss the work.
+              Send the plans, specifications or bid documents and we will
+              review them and respond with a proposal.
             </p>
             <CallToAction className="mt-8" />
           </div>

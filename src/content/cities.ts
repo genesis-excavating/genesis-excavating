@@ -48,36 +48,36 @@ export const cities: City[] = [
     name: "Seattle",
     county: "King County",
     blurb:
-      "Seattle is the ground we know best, and close enough to everything else we cover that we walk a site before bidding it rather than pricing off a drawing.",
+      "Seattle projects run on tight parcels, steep grades and two very different soils. We walk every Seattle site before we bid it, so the proposal reflects access and ground conditions rather than the drawings alone.",
     ground: [
-      "Most of the city sits on glacial till — dense, compacted ground that takes a clean vertical face and is hard digging. The Duwamish valley below us is the opposite: soft fill and alluvium where a trench wall will not stand on its own.",
-      "Seattle is a city of slopes. A lot that looks flat from the street often falls away hard at the back, which changes how the machine gets in and where the spoil goes.",
-      "Space is the constant problem. Lots are narrow, there is rarely room to stockpile, and the haul has to be sequenced with the digging rather than done at the end.",
+      "Most of the city sits on glacial till: dense, compacted soil that holds a vertical face and is slow to excavate. The Duwamish valley is the opposite, with soft fill and alluvium where trench walls require shoring.",
+      "Grade changes are common. A parcel that reads level from the street often falls away at the rear, which affects equipment access, haul routing and where spoil can be staged.",
+      "Space is the constant constraint. Parcels are narrow, stockpile room is rare, and haul has to be sequenced with excavation rather than handled at the end.",
     ],
     areas: [
       {
         name: "Queen Anne",
-        note: "Steep streets and narrow frontages. Access usually decides the machine size before the work does.",
+        note: "Steep streets and narrow frontages. Access sets equipment size before the scope does.",
       },
       {
         name: "Ballard",
-        note: "Dense infill and teardown-and-rebuild lots, most with alley access and a neighbour within a few feet on both sides.",
+        note: "Dense multi-family infill with alley access and adjacent buildings close on both sides.",
       },
       {
         name: "West Seattle",
-        note: "Slopes and bluff-edge lots where the cut has to be planned around what is holding the ground above it.",
+        note: "Slopes and bluff-edge parcels where excavation is planned around the stability of the ground above.",
       },
       {
         name: "Georgetown and SODO",
-        note: "Flat industrial ground in the Duwamish valley. Soft fill and a high water table, but room to actually work.",
+        note: "Flat industrial ground in the Duwamish valley. Soft fill and high groundwater, with room to stage.",
       },
       {
         name: "Magnolia",
-        note: "Bluff lots with long, awkward approaches and very little room to turn a truck around.",
+        note: "Bluff parcels with long approaches and limited room for trucks to turn.",
       },
       {
         name: "Beacon Hill and Rainier Valley",
-        note: "Ridge and valley in the same job. Older housing stock, so a lot of the work is removal before anything new goes in.",
+        note: "Ridge and valley on the same project. Older building stock, so demolition often precedes new work.",
       },
     ],
     emphasis: ["demolition", "excavation", "underground-utilities"],
@@ -85,39 +85,39 @@ export const cities: City[] = [
     photo: "gradedSite",
     metaTitle: "Excavation & Demolition in Seattle | Genesis",
     metaDescription:
-      "Excavation, demolition and site prep across Seattle. Tight urban lots, glacial till, slopes and soft valley fill. Public and commercial projects.",
+      "Demolition, excavation and utility work in Seattle for public and commercial projects. Constrained parcels, glacial till, slopes and valley fill.",
   },
   {
     slug: "tacoma",
     name: "Tacoma",
     county: "Pierce County",
     blurb:
-      "Tacoma is a straight run south down I-5, close enough that we can get a machine down and back without the travel swallowing the day.",
+      "Tacoma runs from the tideflats up a series of hillside terraces, and the two need different equipment, different protective systems and different haul plans.",
     ground: [
-      "The city climbs from the waterfront in steps, so a lot of residential work sits on a slope even where the street looks level.",
-      "Down on the tideflats the ground is flat industrial fill — easy access and room to work, but soft, with water close to the surface.",
-      "Much of the housing stock is old, which means teardowns, foundation removal and the kind of buried surprises that come with a century of previous work on the same lot.",
+      "The city rises from the waterfront in steps, so many parcels sit on a slope even where the street frontage is level.",
+      "The tideflats are flat industrial fill with good access and room to stage, but the ground is soft and groundwater is close to the surface.",
+      "Much of the building stock is old. Demolition, foundation removal and unrecorded buried obstructions from earlier development are typical scope items.",
     ],
     areas: [
       {
         name: "North End and Proctor",
-        note: "Older homes on established lots. Mostly selective removal and foundation work rather than clearing.",
+        note: "Established parcels with older structures. Selective demolition and foundation removal more often than clearing.",
       },
       {
         name: "Hilltop",
-        note: "Infill on small lots, often with the neighbouring buildings close enough that protection costs as much as the demolition.",
+        note: "Infill on small parcels, where protection of adjacent buildings can cost as much as the demolition.",
       },
       {
         name: "Tideflats and the Port",
-        note: "Flat, open industrial ground. The one part of Tacoma where there is space to stockpile and stage.",
+        note: "Flat, open industrial ground with space to stockpile and stage.",
       },
       {
         name: "South Tacoma",
-        note: "Commercial frontages and lots — slab and asphalt removal more often than structures.",
+        note: "Commercial frontages where slab and pavement removal is more common than structures.",
       },
       {
         name: "Northeast Tacoma",
-        note: "Hillside lots above the tideflats with steep driveways and limited access.",
+        note: "Hillside parcels above the tideflats with steep, limited access.",
       },
     ],
     emphasis: ["demolition", "excavation", "trucking-hauling"],
@@ -125,35 +125,35 @@ export const cities: City[] = [
     photo: "loadingTruck",
     metaTitle: "Excavation & Demolition in Tacoma | Genesis",
     metaDescription:
-      "Demolition, excavation and hauling in Tacoma and Pierce County. Hillside lots, older housing stock, tideflat industrial ground.",
+      "Demolition, excavation and trucking in Tacoma and Pierce County. Hillside parcels, older building stock and tideflat industrial ground.",
   },
   {
     slug: "everett",
     name: "Everett",
     county: "Snohomish County",
     blurb:
-      "Everett is a straightforward run up I-5 outside commute hours, and the work up there is a different mix from Seattle's.",
+      "Everett combines soft delta ground, a dense historic grid and newer development to the south, and each calls for a different approach to excavation and utilities.",
     ground: [
-      "The low ground along the Snohomish river delta is soft and wet, with the water table close enough to the surface to matter on anything deep.",
-      "The older part of the city sits up on a peninsula on firmer ground, in a tight grid of streets with narrow lots.",
-      "South and east of the city the work is newer and more open — more clearing and pad preparation, less demolition.",
+      "The low ground along the Snohomish River delta is soft and saturated, with groundwater shallow enough to affect any deep excavation.",
+      "The older city sits on a peninsula of firmer ground, in a tight street grid with narrow parcels.",
+      "South and east of downtown, development is newer and more open: more clearing and pad preparation, less demolition.",
     ],
     areas: [
       {
         name: "Riverside and the delta flats",
-        note: "Soft, wet ground. Anything deep needs shoring and often dewatering, and the schedule has to allow for it.",
+        note: "Soft, wet ground. Deep work needs shoring and often dewatering, and the schedule has to carry it.",
       },
       {
         name: "North Everett",
-        note: "The old grid. Narrow lots, alley access, and mature trees that complicate a machine's approach.",
+        note: "The historic grid. Narrow parcels, alley access and mature trees that limit equipment approach.",
       },
       {
         name: "Waterfront and industrial",
-        note: "Open, flat, filled ground with the space to stage material properly.",
+        note: "Flat, filled ground with room to stage material.",
       },
       {
         name: "South Everett and Silver Lake",
-        note: "Newer, more suburban lots. Pad prep, driveways and utility runs rather than teardowns.",
+        note: "Newer development. Pad preparation, access roads and utility extensions rather than demolition.",
       },
     ],
     emphasis: ["site-preparation", "underground-utilities", "excavation"],
@@ -161,35 +161,35 @@ export const cities: City[] = [
     photo: "massExcavation",
     metaTitle: "Excavation & Demolition in Everett | Genesis",
     metaDescription:
-      "Excavation, site prep and utility work in Everett and Snohomish County. Delta flats, the old grid, and newer ground to the south.",
+      "Excavation, site development and utility installation in Everett and Snohomish County. Delta ground, the historic grid and newer development south.",
   },
   {
     slug: "olympia",
     name: "Olympia",
     county: "Thurston County",
     blurb:
-      "Olympia is the south end of what we cover. It is far enough that we plan the work in longer stretches rather than short visits, which usually suits the jobs down there anyway.",
+      "Olympia is the south end of our service area. We plan work there in longer mobilizations rather than short visits, which suits the larger parcels typical of the area.",
     ground: [
-      "Lots are generally bigger than in Seattle and a lot of them are wooded, so the work starts with clearing and stump removal rather than with a machine already on open ground.",
-      "The low ground near the water is soft with a high water table; further out the parcels sit on firmer, better-draining glacial soils.",
-      "More of the work down here is on parcels outside a dense street grid, which means space to stage material and room to balance cut and fill on site instead of trucking it.",
+      "Parcels are generally larger than in Seattle and many are wooded, so site work usually begins with clearing and grubbing rather than on open ground.",
+      "Low ground near the water is soft with high groundwater. Further out, parcels sit on firmer, better-draining glacial soils.",
+      "More development here happens outside a dense street grid, which leaves room to stage material and balance cut and fill on site rather than haul it.",
     ],
     areas: [
       {
         name: "Downtown and the isthmus",
-        note: "Low, filled ground with water close to the surface. Deep work needs shoring.",
+        note: "Low, filled ground with shallow groundwater. Deep work requires shoring.",
       },
       {
         name: "Westside",
-        note: "Wooded lots on slopes. Clearing and stump removal is usually the bulk of the job.",
+        note: "Wooded parcels on slopes. Clearing and grubbing is usually the largest part of the scope.",
       },
       {
         name: "Eastside",
-        note: "Established neighbourhoods and older houses on ordinary town lots.",
+        note: "Established neighbourhoods with older structures on standard town lots.",
       },
       {
         name: "Lacey and Tumwater edges",
-        note: "Larger parcels where there is room to balance cut and fill rather than haul it away.",
+        note: "Larger parcels with room to balance cut and fill on site.",
       },
     ],
     emphasis: ["site-preparation", "excavation", "trucking-hauling"],
@@ -197,39 +197,39 @@ export const cities: City[] = [
     photo: "dozerMound",
     metaTitle: "Excavation & Land Clearing in Olympia | Genesis",
     metaDescription:
-      "Land clearing, excavation and site prep in Olympia and Thurston County. Wooded parcels, stump removal, cut-and-fill on site.",
+      "Clearing, excavation and site development in Olympia and Thurston County. Wooded parcels, grubbing, and cut and fill balanced on site.",
   },
   {
     slug: "kent",
     name: "Kent",
     county: "King County",
     blurb:
-      "Kent is two jobs in one city. The valley floor is the flattest, most open ground we work and the softest; the hills either side of it are ordinary till and ordinary slopes.",
+      "Kent is two sites in one city: a flat, open valley floor on soft ground, and the till hillsides either side of it.",
     ground: [
-      "The valley floor is old Green River bottom — silt and sand laid down by the river, farmland until the warehouses went up over it. It digs easily and it holds a wall badly. Water sits close enough to the surface that a hole left open overnight is often not the hole you left.",
-      "East Hill and West Hill rise steeply on either side on glacial till. Same city, opposite problem: firm digging that takes a clean face, on lots where the approach is the hard part.",
-      "Most of the valley was filled before it was built on, so what is under a slab down there is somebody else's import rather than native ground. We expect to find it and we price the haul accordingly.",
+      "The valley floor is former Green River bottomland: silt and sand that excavates easily and holds a trench wall poorly. Groundwater is shallow, and open excavations can change overnight.",
+      "East Hill and West Hill rise steeply on glacial till. The digging is firm and holds a face; access is the constraint.",
+      "Most of the valley was filled before it was developed, so material under existing slabs is often imported fill rather than native soil. We plan for it and price the export accordingly.",
     ],
     areas: [
       {
         name: "Kent Valley industrial",
-        note: "Warehouse and distribution ground. Big flat parcels with room to stage, soft subgrade, and a lot of asphalt and slab to come out before anything else starts.",
+        note: "Warehouse and distribution parcels. Room to stage, soft subgrade, and significant pavement and slab removal before new work begins.",
       },
       {
         name: "East Hill",
-        note: "Residential plateau on firm till. The digging is straightforward; getting a machine up the hill and onto a narrow lot is what sets the price.",
+        note: "Plateau on firm till. Excavation is straightforward; access to narrow parcels sets the price.",
       },
       {
         name: "West Hill and Midway",
-        note: "Slope above the valley with the highway on top of it. Cut lots where the ground above has to be accounted for before the face comes out.",
+        note: "Slope above the valley with the highway along the top. Cuts are planned around the ground above them.",
       },
       {
         name: "Downtown and Meeker",
-        note: "Older housing stock on small lots. Selective removal and foundation work more often than open teardowns.",
+        note: "Older structures on small parcels. Selective demolition and foundation removal more often than full teardowns.",
       },
       {
         name: "Panther Lake",
-        note: "Newer infill on a plateau, often wooded, where clearing comes before anything gets dug.",
+        note: "Newer infill on a wooded plateau, with clearing ahead of excavation.",
       },
     ],
     emphasis: ["underground-utilities", "excavation", "trucking-hauling"],
@@ -237,39 +237,39 @@ export const cities: City[] = [
     photo: "utilities",
     metaTitle: "Excavation & Demolition in Kent | Genesis",
     metaDescription:
-      "Excavation, trenching and hauling in Kent and the Green River valley. Soft valley fill, warehouse parcels, East Hill and West Hill slopes.",
+      "Excavation, utility installation and trucking in Kent and the Green River valley. Soft valley fill, industrial parcels, East Hill and West Hill slopes.",
   },
   {
     slug: "renton",
     name: "Renton",
     county: "King County",
     blurb:
-      "Renton is one of the closest cities to Seattle that we work, near enough that we can look at a site in the morning and still get a machine somewhere else that afternoon.",
+      "Renton is one of the closest cities to Seattle in our service area, with river-deposit lowlands, till hillsides and flat industrial ground within a few miles of each other.",
     ground: [
-      "The low part of the city sits where the Cedar River runs out into Lake Washington, on river deposit and a good deal of fill. Water is close to the surface and anything deep needs shoring.",
-      "Renton Hill, Talbot Hill and the Highlands stand above it on till. Short steep streets, firm digging, and driveways that decide the machine before the work does.",
-      "The flat industrial ground south and west of downtown is filled and level, and it is the one part of the city with real room to stockpile and stage rather than sequencing trucks against the machine.",
+      "The lower city sits where the Cedar River meets Lake Washington, on river deposits and substantial fill. Groundwater is shallow and deep work requires shoring.",
+      "Renton Hill, Talbot Hill and the Highlands stand above it on till: short steep streets, firm excavation and access that determines equipment size.",
+      "The flat industrial ground south and west of downtown is filled and level, and offers the most room in the city to stockpile and stage.",
     ],
     areas: [
       {
         name: "Renton Highlands",
-        note: "Plateau on firm till. A lot of the original wartime housing is coming out, so the work is teardown and replace on small platted lots.",
+        note: "Plateau on firm till with mid-century housing being redeveloped. Demolition and replacement on small platted parcels.",
       },
       {
         name: "Talbot Hill",
-        note: "Slopes with lots that fall away at the back. The order of the cut matters more than the size of the excavator.",
+        note: "Slopes with parcels that fall away at the rear. Cut sequencing matters more than excavator size.",
       },
       {
         name: "Downtown and the Cedar River",
-        note: "Low, filled ground with water close to the surface. Trenches need shoring and the schedule has to allow for dewatering.",
+        note: "Low, filled ground with shallow groundwater. Trenches require shoring and the schedule has to allow for dewatering.",
       },
       {
         name: "Kennydale",
-        note: "Hillside lots above Lake Washington, narrow and steep, where spoil has to go out as fast as it comes up.",
+        note: "Steep, narrow parcels above Lake Washington, where spoil has to leave as fast as it is excavated.",
       },
       {
         name: "The Valley and Longacres",
-        note: "Flat industrial parcels. Open access and space to work — rare enough in King County to be worth planning around.",
+        note: "Flat industrial parcels with open access and room to work.",
       },
     ],
     emphasis: ["demolition", "excavation", "underground-utilities"],
@@ -277,39 +277,39 @@ export const cities: City[] = [
     photo: "groundCut",
     metaTitle: "Excavation & Demolition in Renton | Genesis",
     metaDescription:
-      "Demolition, excavation and utility work in Renton. Cedar River valley fill, Highlands and Talbot Hill slopes, flat industrial ground.",
+      "Demolition, excavation and utility installation in Renton. Cedar River valley fill, Highlands and Talbot Hill slopes, flat industrial ground.",
   },
   {
     slug: "auburn",
     name: "Auburn",
     county: "King County",
     blurb:
-      "Auburn sits on the widest, flattest floor in the valley. It is the one place we work where access is usually the easy part and the ground is the problem.",
+      "Auburn sits on the widest, flattest part of the valley. Access is usually straightforward; the ground is the challenge.",
     ground: [
-      "The valley floor between the Green and White rivers is deep alluvium — soft, fine and slow to drain. It is easy digging and it will not stand a vertical wall, so trench work here is shored work.",
-      "Winter matters more in Auburn than it does on the hills. Ground that carries a truck in August turns to mud in November, and we would rather build that into the schedule than discover it on site.",
-      "Lea Hill to the east and the ground toward Algona to the west climb out of the valley onto till. Firm digging, but the approach roads are steep enough that truck size and trip count change.",
+      "The valley floor between the Green and White rivers is deep alluvium: soft, fine and slow to drain. It excavates easily and will not stand a vertical wall, so trench work here is shored work.",
+      "Season matters more in Auburn than on the hills. Ground that carries loaded trucks in August will not in November, and we build that into the schedule from the bid.",
+      "Lea Hill to the east and the rise toward Algona to the west climb onto till. Excavation is firm, but steep approach roads change truck size and trip counts.",
     ],
     areas: [
       {
         name: "The valley floor and Auburn Way",
-        note: "Flat, open and wide. Genuine room to stage material and balance cut and fill rather than trucking everything off.",
+        note: "Flat, open and wide, with room to stage material and balance cut and fill on site.",
       },
       {
         name: "Lea Hill",
-        note: "Plateau east of the valley reached by one steep climb. Newer subdivisions, firm ground, awkward haul.",
+        note: "Plateau east of the valley reached by a single steep climb. Firm ground, longer haul cycles.",
       },
       {
         name: "Downtown Auburn",
-        note: "Older platted lots on ordinary town frontages. Foundation and slab removal more often than clearing.",
+        note: "Older parcels on standard town frontages. Foundation and slab removal more often than clearing.",
       },
       {
         name: "Lakeland Hills",
-        note: "Hillside south of the city where the cut, not the volume, sets the price.",
+        note: "Hillside development south of the city, where cut geometry sets the price more than volume.",
       },
       {
         name: "West Hill and the Algona edge",
-        note: "The valley's western rise. Cut lots and driveway grades that limit what can get in.",
+        note: "The western rise of the valley. Cut parcels and access grades that limit equipment.",
       },
     ],
     emphasis: ["site-preparation", "excavation", "trucking-hauling"],
@@ -317,39 +317,39 @@ export const cities: City[] = [
     photo: "excavation",
     metaTitle: "Excavation & Site Prep in Auburn, WA | Genesis",
     metaDescription:
-      "Excavation, site prep and hauling in Auburn. Soft valley alluvium, winter ground conditions, Lea Hill and Lakeland Hills slopes.",
+      "Excavation, site development and trucking in Auburn. Soft valley alluvium, wet-season ground conditions, Lea Hill and Lakeland Hills slopes.",
   },
   {
     slug: "federal-way",
     name: "Federal Way",
     county: "King County",
     blurb:
-      "Federal Way sits up on the plateau rather than down in a valley, which makes it some of the most predictable digging between here and Tacoma.",
+      "Federal Way sits on the plateau rather than in a valley, which makes it some of the most predictable ground between Seattle and Tacoma.",
     ground: [
-      "The city is on glacial till almost all the way across. It is dense, it is hard digging, and it takes a clean vertical face — the opposite of the valley cities either side of it.",
-      "The exception is the western edge, where the plateau breaks off toward Puget Sound. Bluff lots there are about what is holding the ground up, not about how fast it comes out.",
-      "Very little of Federal Way is raw land. It was built out between the 1960s and the 1990s, so the work is usually removing what is already there — pavement, slabs, commercial frontages — before anything new starts.",
+      "The city is on glacial till almost throughout. It is dense, slow to excavate and holds a vertical face, unlike the valley cities on either side.",
+      "The exception is the western edge, where the plateau breaks toward Puget Sound. Bluff parcels there are planned around slope stability first.",
+      "Little of Federal Way is undeveloped. Most work begins with removing what is already there, such as pavement, slabs and commercial structures.",
     ],
     areas: [
       {
         name: "Pacific Highway S",
-        note: "Commercial frontage work tight against a live road. Asphalt and slab removal where half the job is protecting what stays open.",
+        note: "Commercial frontage against a live arterial. Pavement and slab removal phased to keep businesses open.",
       },
       {
         name: "Twin Lakes and Mirror Lake",
-        note: "Established residential with mature trees. Removals are as much about the approach across the lot as the work itself.",
+        note: "Established development with mature trees, where equipment approach shapes the plan.",
       },
       {
         name: "Dash Point and Dumas Bay",
-        note: "Bluff lots above the Sound. Long, steep approaches decide the machine size before anything is dug.",
+        note: "Bluff parcels above the Sound. Long, steep approaches determine equipment size.",
       },
       {
         name: "City Center",
-        note: "Large paved parcels being redeveloped. Open access and a lot of material to haul out.",
+        note: "Large paved parcels under redevelopment. Open access and significant export volume.",
       },
       {
         name: "Redondo",
-        note: "Steep ground dropping to the shoreline, with narrow streets and no room to turn a truck.",
+        note: "Steep ground to the shoreline, with narrow streets and limited truck access.",
       },
     ],
     emphasis: ["demolition", "site-preparation", "trucking-hauling"],
@@ -357,39 +357,39 @@ export const cities: City[] = [
     photo: "sitePrep",
     metaTitle: "Demolition & Excavation in Federal Way | Genesis",
     metaDescription:
-      "Demolition, slab and asphalt removal and site prep in Federal Way. Dense plateau till, commercial frontages, bluff lots above the Sound.",
+      "Demolition, pavement and slab removal and site development in Federal Way. Dense plateau till, commercial frontages, bluff parcels.",
   },
   {
     slug: "puyallup",
     name: "Puyallup",
     county: "Pierce County",
     blurb:
-      "Puyallup splits cleanly between the valley floor and South Hill above it, and the two need such different planning that we bid them as different kinds of job.",
+      "Puyallup divides between the valley floor and South Hill, and the two differ enough that we scope and schedule them as different types of project.",
     ground: [
-      "The valley floor is volcanic debris carried down from Rainier and then reworked by the river — deep, fine and soft. It digs fast, which is the trap: it will not hold a face, and the water table is close enough to matter on anything below a few feet.",
-      "South Hill stands several hundred feet above the valley on firm till. Most new building in Puyallup happens up there, and it is ordinary, predictable digging.",
-      "Much of the valley was farmland within living memory and still drains like it. Standing water in winter is normal rather than a surprise, and erosion control has to go in before the first cut, not after the first complaint.",
+      "The valley floor is volcanic debris from Mount Rainier, reworked by the river: deep, fine and soft. It excavates quickly but will not hold a face, and groundwater affects anything more than a few feet deep.",
+      "South Hill stands several hundred feet above the valley on firm till. Most new development in Puyallup is there, on predictable ground.",
+      "Much of the valley was farmland until recently and still drains like it. Standing water in winter is normal, and TESC has to be in place before the first cut.",
     ],
     areas: [
       {
         name: "The valley floor and River Road",
-        note: "Flat former farm ground. Soft, wet in winter, and one of the few places around with room to stockpile properly.",
+        note: "Flat former farmland. Soft and wet in winter, with room to stockpile.",
       },
       {
         name: "South Hill",
-        note: "Plateau above the valley on firm till. The bulk of new pad prep and utility work in the city.",
+        note: "Plateau on firm till carrying most of the city's pad preparation and utility work.",
       },
       {
         name: "Downtown Puyallup",
-        note: "Narrow old lots with alley access and neighbours close on both sides. Protection costs real money here.",
+        note: "Narrow older parcels with alley access and adjacent buildings on both sides. Protection is a real cost.",
       },
       {
         name: "Clarks Creek and Fruitland",
-        note: "Low ground near the creek where drainage drives the sequence more than the excavation does.",
+        note: "Low ground near the creek, where drainage drives sequencing more than excavation does.",
       },
       {
         name: "The Edgewood and Sumner edges",
-        note: "Larger, often wooded parcels. Clearing and stump removal before a machine can work open ground.",
+        note: "Larger, often wooded parcels that need clearing before excavation.",
       },
     ],
     emphasis: ["site-preparation", "excavation", "underground-utilities"],
@@ -397,39 +397,39 @@ export const cities: City[] = [
     photo: "hauling",
     metaTitle: "Excavation & Site Prep in Puyallup | Genesis",
     metaDescription:
-      "Excavation, site prep and utility trenching in Puyallup. Soft valley ground and a high water table below, firm till on South Hill.",
+      "Excavation, site development and utility installation in Puyallup. Soft valley ground and high groundwater below, firm till on South Hill.",
   },
   {
     slug: "lakewood",
     name: "Lakewood",
     county: "Pierce County",
     blurb:
-      "Lakewood sits on prairie gravel, which makes it the best-draining ground anywhere we work and a genuinely different job from the valley cities north of it.",
+      "Lakewood sits on prairie gravel, the best-draining ground in our service area, and a different project from the valley cities to the north.",
     ground: [
-      "The ground here is glacial outwash — sand and gravel washed out ahead of the ice and left flat. It drains almost as fast as it rains, so the standing water that dictates the schedule in the valleys is rarely the problem down here.",
-      "Gravel cuts easily and stands badly. A trench wall in outwash sloughs without warning, so the shoring goes in on the short runs too.",
-      "Lots are larger and flatter than anything in Seattle, and because the native material is granular there is often usable fill already on site instead of something to truck away.",
+      "The ground is glacial outwash: sand and gravel deposited ahead of the ice sheet and left flat. It drains quickly, so the standing water that controls valley schedules is rarely a factor.",
+      "Gravel excavates easily but does not stand. Outwash trench walls slough without warning, so protective systems go in on short runs as well as long ones.",
+      "Parcels are larger and flatter than in Seattle, and the granular native material is often suitable for reuse as fill rather than export.",
     ],
     areas: [
       {
-        name: "The lakes — American, Gravelly, Steilacoom",
-        note: "Waterfront lots with mature trees and long private driveways. The approach usually decides the machine.",
+        name: "The lakes: American, Gravelly, Steilacoom",
+        note: "Waterfront parcels with mature trees and long private access roads that determine equipment.",
       },
       {
         name: "Tillicum",
-        note: "Small lots on a narrow strip between the freeway and the lake. Tight work with nowhere to stage.",
+        note: "Small parcels on a narrow strip between I-5 and the lake, with no room to stage.",
       },
       {
         name: "Lakewood Towne Center",
-        note: "Large commercial parcels. Pavement and slab removal with open access and real volume to haul.",
+        note: "Large commercial parcels. Pavement and slab removal with open access and high export volume.",
       },
       {
         name: "Springbrook and Woodbrook",
-        note: "Bigger parcels with room to balance cut and fill on site rather than trucking it both directions.",
+        note: "Larger parcels with room to balance cut and fill on site.",
       },
       {
         name: "The Steilacoom edge",
-        note: "Bluff ground above the Sound where what holds the slope matters more than what comes out of it.",
+        note: "Bluff ground above the Sound, planned around slope stability.",
       },
     ],
     emphasis: ["site-preparation", "excavation", "trucking-hauling"],
@@ -437,39 +437,39 @@ export const cities: City[] = [
     photo: "clearingForest",
     metaTitle: "Excavation & Land Clearing in Lakewood | Genesis",
     metaDescription:
-      "Land clearing, excavation and site prep in Lakewood. Free-draining prairie gravel, large parcels, lakeside and bluff access.",
+      "Clearing, excavation and site development in Lakewood. Free-draining prairie gravel, large parcels, lakeside and bluff access.",
   },
   {
     slug: "lynnwood",
     name: "Lynnwood",
     county: "Snohomish County",
     blurb:
-      "Lynnwood is the closest thing to Seattle-style redevelopment north of the ship canal — small older parcels coming down to make room for something denser.",
+      "Lynnwood is redeveloping at density, with older low-rise parcels cleared for multi-family and mixed-use construction.",
     ground: [
-      "The city sits on a till plateau. The digging is firm and predictable, but till does not drain, so winter water perches on top of it instead of soaking away. A hole here fills and then stays full.",
-      "The housing stock is mostly 1950s to 1970s on ordinary platted lots, which means teardown-and-replace work and a steady supply of old foundations, buried oil tanks and septic that was abandoned rather than removed.",
-      "The western edge falls toward the Sound, and that slope is the one part of the area where the cut has to be planned around what is holding the ground above it.",
+      "The city sits on a till plateau. Excavation is firm and predictable, but till does not drain, so winter water perches on it rather than soaking away. Open excavations fill and stay full without dewatering.",
+      "Existing development is mostly from the 1950s to the 1970s, which means demolition and replacement, old foundations, abandoned oil tanks and septic systems left in place.",
+      "The western edge falls toward the Sound, and that slope is the one part of the city where cuts are planned around the ground above them.",
     ],
     areas: [
       {
         name: "City Center and 196th",
-        note: "Single-storey commercial parcels being redeveloped, tight against roads that stay open through the work.",
+        note: "Single-storey commercial parcels under redevelopment, against arterials that stay open through the work.",
       },
       {
         name: "Alderwood",
-        note: "Large paved parcels with open access. Asphalt and slab volume rather than structures.",
+        note: "Large paved parcels with open access. Pavement and slab volume rather than structures.",
       },
       {
-        name: "Older residential north of 196th",
-        note: "Mid-century houses on small lots with mature trees. Selective removal and full teardowns both.",
+        name: "North of 196th",
+        note: "Mid-century development on small parcels with mature trees. Selective and full demolition.",
       },
       {
         name: "Meadowdale",
-        note: "Slope ground toward the Sound. Sensitive enough that the sequence of the cut is the whole plan.",
+        note: "Slope ground toward the Sound, where cut sequencing is the plan.",
       },
       {
         name: "Martha Lake",
-        note: "Infill on a wooded plateau. Clearing and stump removal before any machine works open ground.",
+        note: "Infill on a wooded plateau, with clearing ahead of excavation.",
       },
     ],
     emphasis: ["demolition", "excavation", "site-preparation"],
@@ -477,35 +477,35 @@ export const cities: City[] = [
     photo: "demolition",
     metaTitle: "Demolition & Excavation in Lynnwood | Genesis",
     metaDescription:
-      "Demolition, teardowns and excavation in Lynnwood. Firm till that drains badly, mid-century lots, redevelopment along 196th.",
+      "Demolition, excavation and site development in Lynnwood. Poorly draining till, mid-century parcels, redevelopment along 196th.",
   },
   {
     slug: "marysville",
     name: "Marysville",
     county: "Snohomish County",
     blurb:
-      "Marysville is the far north end of what we cover. Like Olympia, it is far enough that we plan the work in longer stretches rather than short visits.",
+      "Marysville is the north end of our service area. As in Olympia, we plan work there in longer mobilizations rather than short visits.",
     ground: [
-      "The south end of the city is delta ground along the sloughs — soft, wet, and with the water table at or near the surface. Anything deep there needs shoring and often dewatering, and that is a different number from the same footage on firm ground.",
-      "North and east the land rises onto firmer till with larger parcels, more standing timber and more clearing work before the digging starts.",
-      "Smokey Point at the top end is flat, open and still being built out, so it is pad preparation and utility runs rather than removal.",
+      "The south end of the city is delta ground along the sloughs: soft, saturated and with groundwater at or near the surface. Deep work there needs shoring and often dewatering, and costs more per foot than the same run on firm ground.",
+      "North and east the land rises onto firmer till, with larger parcels, more standing timber and more clearing before excavation.",
+      "Smokey Point at the north end is flat, open and still developing, so the work is pad preparation and utility installation rather than demolition.",
     ],
     areas: [
       {
         name: "Downtown and Ebey Slough",
-        note: "Low delta ground. Soft and wet, and the schedule has to allow for shoring on anything below a few feet.",
+        note: "Low delta ground. Soft and wet, with shoring on anything more than a few feet deep.",
       },
       {
         name: "Smokey Point",
-        note: "Flat, open ground with room to stage. Pad prep and utility trenching rather than teardowns.",
+        note: "Flat, open ground with room to stage. Pad preparation and utility trenching.",
       },
       {
         name: "Sunnyside and Getchell",
-        note: "Larger rural parcels, mostly wooded. Clearing and stump removal is usually the bulk of the job.",
+        note: "Larger, mostly wooded parcels where clearing is usually the largest part of the scope.",
       },
       {
         name: "The Lake Stevens edge",
-        note: "Sloping ground east of the city where access and the order of the cut matter more than volume.",
+        note: "Sloping ground east of the city where access and cut sequencing matter more than volume.",
       },
       {
         name: "West of I-5 toward the bay",
@@ -517,7 +517,7 @@ export const cities: City[] = [
     photo: "hero",
     metaTitle: "Excavation & Site Prep in Marysville | Genesis",
     metaDescription:
-      "Site prep, clearing and utility work in Marysville. Soft slough ground at the south end, firmer till and wooded parcels north.",
+      "Site development, clearing and utility installation in Marysville. Soft slough ground to the south, firmer till and wooded parcels north.",
   },
 ];
 

@@ -43,8 +43,9 @@ export default function ContactPage() {
             Contact us
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
-            Tell us about your project. Send the location, scope, schedule or
-            bid documents, and we will get back to you to discuss the work.
+            Tell us about your project. Include the location, scope, schedule
+            and any plans or bid documents, and we will respond to discuss the
+            work.
           </p>
         </Container>
       </section>

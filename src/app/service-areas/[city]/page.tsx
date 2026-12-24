@@ -94,9 +94,9 @@ export default async function CityPage(
             Areas we work in {city.name}
           </h2>
           <p className="type-body measure mt-4 text-chalk/80">
-            Access and terrain change a job more than anything else does. These
-            are the parts of {city.name} we get called to and what each one
-            usually means for the work.
+            Access and terrain shape a project as much as the scope does. This
+            is what each part of {city.name} typically means for equipment,
+            haul and protective systems.
           </p>
           <dl className="mt-10 border-t border-chalk/15">
             {city.areas.map((area) => (
@@ -115,7 +115,7 @@ export default async function CityPage(
       <Stratum tone="deep" rule className="pb-20">
         <Container>
           <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-            What {city.name} usually needs
+            Common scopes in {city.name}
           </h2>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
             {emphasis.map((service) => (
@@ -138,8 +138,8 @@ export default async function CityPage(
               Have a project in {city.name}?
             </h2>
             <p className="type-body measure mt-4 text-chalk/80">
-              Send us the scope, plans or bid documents. We walk the site before
-              we bid it, so the price reflects the ground.
+              Send the plans, specifications or bid documents. We walk the site
+              before we bid, so the proposal reflects actual conditions.
             </p>
             <CallToAction className="mt-8" />
           </div>

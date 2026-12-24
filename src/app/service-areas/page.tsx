@@ -10,7 +10,7 @@ import { media } from "@/content/media";
 export const metadata: Metadata = {
   title: "Service locations",
   description:
-    "The towns and cities Genesis works, from Marysville down to Olympia — King, Pierce, Snohomish and Thurston counties, either side of I-5.",
+    "Genesis delivers demolition, excavation, site development and utility work across King, Pierce, Snohomish and Thurston counties, from Marysville to Olympia.",
   alternates: { canonical: "/service-areas" },
 };
 
@@ -24,15 +24,16 @@ export default function ServiceAreasPage() {
           </h1>
           <div className="mt-10">
             <p className="type-body measure text-lg text-chalk/85">
-              Genesis delivers public and commercial projects across the I-5
+              Genesis delivers public and commercial projects along the I-5
               corridor, from Marysville in the north to Olympia in the south.
-              Each city below has its own page covering the ground conditions
-              and site access we plan around there.
+              Each city below has its own page on the soil conditions,
+              groundwater and site access that shape work there.
             </p>
             <p className="type-body measure mt-5 text-chalk/80">
-              We build where we live and work. Every project we deliver, from a
-              utility extension to a full site development, is an investment in
-              the safety and long-term growth of the communities we serve.
+              Ground conditions change sharply across this corridor, from dense
+              glacial till to saturated valley fill. We review the geotechnical
+              data and walk the site before we bid, so the method and the price
+              fit the ground.
             </p>
             <p className="type-body mt-6 text-sm text-aggregate">
               {company.serviceArea.counties.map((c) => `${c} County`).join(", ")}.

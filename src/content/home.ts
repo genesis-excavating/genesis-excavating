@@ -5,25 +5,25 @@
 
 export const home = {
   hero: {
-    headline: "Clearing the past. Building the future.",
-    sub: "Genesis Excavation & Demolition is a heavy civil contractor delivering demolition, earthwork, utility and site development work for public and commercial clients across Western Washington.",
+    headline: "Demolition to finish grade.",
+    sub: "Genesis Excavation & Demolition delivers demolition, mass excavation, underground utilities and site development with its own crews and equipment, for agencies, general contractors and developers from Everett to Olympia.",
     /** Owner-confirmed. "Licensed, bonded & insured" is also on the machine decal. */
     trust: ["Licensed, bonded & insured", "Public and commercial projects", "Company-owned fleet"],
   },
 
   intro: {
-    heading: "The groundwork for civil infrastructure",
+    heading: "The first trades on site",
     body: [
-      "Genesis Excavation & Demolition specializes in the demolition, earthwork and underground infrastructure that public works and commercial development are built on. We work for cities, counties, utility districts, general contractors and developers along the I-5 corridor, from Everett to Olympia.",
-      "From clearing and demolition through mass excavation, utility installation and final grade, our work forms the base layer of the region's roads, facilities and developments.",
+      "Every public works project and commercial development starts with the same work: take out what is there, move the earth, put the pipe in the ground and hand over a subgrade ready to build on. That is the work Genesis does. We contract with cities, counties, utility districts, general contractors and developers along the I-5 corridor.",
+      "We take a site from demolition and clearing through mass excavation, utility installation and finish grade under one contract, which means fewer handoffs between subcontractors and one party accountable for the ground.",
     ],
-    secondaryHeading: "Safer sites. Stronger outcomes. Reliable schedules.",
+    secondaryHeading: "Planned before mobilization. Documented through closeout.",
     secondary:
-      "Backed by experienced crews and our own fleet of heavy equipment, we deliver complex site work with a focus on safety, accountability and long-term performance. Every project is planned before we mobilize and documented through closeout, so owners and general contractors know where the work stands at every stage.",
+      "Our crews are experienced and our equipment is company-owned, so the schedule does not depend on rental availability or a second-tier subcontractor. Sequencing, haul routes, trench protection and erosion control are settled before the first machine arrives, and progress is reported to the owner and general contractor through closeout.",
   },
 
   services: {
-    heading: "Heavy civil and site services",
+    heading: "Scope of work",
   },
 
   process: {
@@ -31,7 +31,7 @@ export const home = {
   },
 
   contact: {
-    heading: "Let's talk about your project",
-    body: "Send us the plans, the scope or the bid package and we will come back to you with how we would approach the work. We partner with public agencies, general contractors and developers on projects of every size.",
+    heading: "Bidding a project?",
+    body: "Send the plans, specifications or bid package. We review the documents, walk the site and return a written proposal with scope, exclusions and schedule.",
   },
 } as const;

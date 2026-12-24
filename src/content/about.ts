@@ -62,6 +62,6 @@ export const about = {
   },
 
   cta: {
-    heading: "Ready to work with us?",
+    heading: "Have a project coming up?",
   },
 } as const;

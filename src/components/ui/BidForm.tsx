@@ -269,7 +269,7 @@ export function BidForm() {
 
       {state === "error" && (
         <p className="type-body text-iron" role="alert">
-          {message ?? "That did not send."} Email{" "}
+          {message ?? "Your message did not send."} Email{" "}
           <a href={`mailto:${company.email}`} className="underline">
             {company.email}
           </a>{" "}

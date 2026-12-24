@@ -89,11 +89,11 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <Stratum tone="deep" rule className="pb-20">
         <Container>
           <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-            Let&apos;s talk about your project
+            Bidding a project?
           </h2>
           <p className="type-body measure mt-4 text-chalk/80">
-            Send us the scope, plans or bid documents and we will get back to you
-            to discuss how we would deliver the work.
+            Send the plans, specifications or bid documents. We will review the
+            scope and respond with a written proposal.
           </p>
           <CallToAction className="mt-8" />
         </Container>
