@@ -30,10 +30,6 @@ export const home = {
     heading: "How we deliver a project",
   },
 
-  reviews: {
-    heading: "What clients say",
-  },
-
   contact: {
     heading: "Let's talk about your project",
     body: "Send us the plans, the scope or the bid package and we will come back to you with how we would approach the work. We partner with public agencies, general contractors and developers on projects of every size.",

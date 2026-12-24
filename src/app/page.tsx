@@ -1,4 +1,3 @@
-import { Reviews } from "@/components/home/Reviews";
 import { ServiceViewer } from "@/components/home/ServiceViewer";
 import { SitePhoto } from "@/components/media/SitePhoto";
 import { Container, Stratum } from "@/components/strata/Stratum";
@@ -115,18 +114,15 @@ export default function HomePage() {
         </Container>
       </Stratum>
 
-      {/* Reviews ---------------------------------------------------- */}
-      <Reviews />
-
       {/* 4. Contact ----------------------------------------------------- */}
-      <Stratum tone="chalk" rule className="pb-24">
+      <Stratum tone="deep" rule className="pb-24">
         <Container>
           <div className="md:grid md:grid-cols-2 md:gap-16">
             <div>
               <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
                 {home.contact.heading}
               </h2>
-              <p className="type-body measure mt-5 text-soil-mid">
+              <p className="type-body measure mt-5 text-chalk/80">
                 {home.contact.body}
               </p>
               <CallToAction className="mt-8" />
@@ -134,7 +130,7 @@ export default function HomePage() {
 
             <dl className="mt-12 space-y-6 md:mt-0">
               <div>
-                <dt className="type-figure text-xs text-soil-mid">EMAIL</dt>
+                <dt className="type-figure text-xs text-aggregate">EMAIL</dt>
                 <dd className="type-body">
                   <a
                     href={`mailto:${company.email}`}
@@ -145,7 +141,7 @@ export default function HomePage() {
                 </dd>
               </div>
               <div>
-                <dt className="type-figure text-xs text-soil-mid">ADDRESS</dt>
+                <dt className="type-figure text-xs text-aggregate">ADDRESS</dt>
                 <dd className="type-body">{addressOneLine}</dd>
               </div>
             </dl>
