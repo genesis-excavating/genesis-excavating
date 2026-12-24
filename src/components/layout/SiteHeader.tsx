@@ -123,13 +123,10 @@ export function SiteHeader() {
           <Link href="/about" className={linkCls("/about")}>
             About
           </Link>
-          <Link href="/contact" className={linkCls("/contact")}>
-            Contact
-          </Link>
         </nav>
 
         <div className="ml-auto hidden items-center gap-5 lg:ml-0 lg:flex">
-          <Button href="/contact">Get free quote</Button>
+          <Button href="/contact">Contact us</Button>
         </div>
 
         {/* Mobile toggle ----------------------------------------------- */}
@@ -192,11 +189,8 @@ export function SiteHeader() {
             <Link href="/about" className="type-figure py-2">
               About
             </Link>
-            <Link href="/contact" className="type-figure py-2">
-              Contact
-            </Link>
             <Button href="/contact" className="mt-2">
-              Get free quote
+              Contact us
             </Button>
           </div>
         </nav>

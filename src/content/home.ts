@@ -1,26 +1,33 @@
 /**
- * Home page copy. Plain and direct — nothing here implies a track record, a
- * crew size, or equipment we cannot verify.
+ * Home page copy. Written for public agencies, municipalities, general
+ * contractors and developers, not homeowners. Every CTA is "Contact us".
  */
 
 export const home = {
   hero: {
-    headline: "We dig it out, take it down, and haul it away",
-    sub: "Excavation, demolition and site prep across Seattle, Tacoma, Everett and Olympia.",
-    /**
-     * Trust line under the CTA. "Licensed, bonded & insured" is Stan's own
-     * claim, printed on the machine decal; the star line is the Yelp listing
-     * in content/reviews.ts; the quote line is what every CTA offers.
-     */
-    trust: ["Licensed, bonded & insured", "5-star reviews on Yelp", "Free written quotes"],
+    headline: "Clearing the past. Building the future.",
+    sub: "Genesis Excavation & Demolition is a heavy civil contractor delivering demolition, earthwork, utility and site development work for public and commercial clients across Western Washington.",
+    /** Owner-confirmed. "Licensed, bonded & insured" is also on the machine decal. */
+    trust: ["Licensed, bonded & insured", "Public and commercial projects", "Company-owned fleet"],
+  },
+
+  intro: {
+    heading: "The groundwork for civil infrastructure",
+    body: [
+      "Genesis Excavation & Demolition specializes in the demolition, earthwork and underground infrastructure that public works and commercial development are built on. We work for cities, counties, utility districts, general contractors and developers along the I-5 corridor, from Everett to Olympia.",
+      "From clearing and demolition through mass excavation, utility installation and final grade, our work forms the base layer of the region's roads, facilities and developments.",
+    ],
+    secondaryHeading: "Safer sites. Stronger outcomes. Reliable schedules.",
+    secondary:
+      "Backed by experienced crews and our own fleet of heavy equipment, we deliver complex site work with a focus on safety, accountability and long-term performance. Every project is planned before we mobilize and documented through closeout, so owners and general contractors know where the work stands at every stage.",
   },
 
   services: {
-    heading: "What we do",
+    heading: "Heavy civil and site services",
   },
 
   process: {
-    heading: "How we work",
+    heading: "How we deliver a project",
   },
 
   reviews: {
@@ -28,7 +35,7 @@ export const home = {
   },
 
   contact: {
-    heading: "Get a free quote",
-    body: "Tell us what the site is, what has to come out, and when you need it clear. If it is something we should not be doing, we will tell you that too.",
+    heading: "Let's talk about your project",
+    body: "Send us the plans, the scope or the bid package and we will come back to you with how we would approach the work. We partner with public agencies, general contractors and developers on projects of every size.",
   },
 } as const;

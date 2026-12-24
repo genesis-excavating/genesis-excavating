@@ -50,6 +50,28 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Intro: who Genesis is and who it works for. */}
+      <Stratum tone="chalk" rule className="pb-24">
+        <Container>
+          <div className="md:grid md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="type-display text-[clamp(2rem,5vw,3.5rem)]">
+                {home.intro.heading}
+              </h2>
+              {home.intro.body.map((p) => (
+                <p key={p} className="type-body measure mt-5 text-soil-mid">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="mt-12 border-t-2 border-soil-deep pt-6 md:mt-2">
+              <h3 className="type-display text-2xl">{home.intro.secondaryHeading}</h3>
+              <p className="type-body measure mt-4 text-soil-mid">{home.intro.secondary}</p>
+            </div>
+          </div>
+        </Container>
+      </Stratum>
+
       {/* 2. What we do ------------------------------------------------- */}
       <Stratum tone="deep" rule contour className="pb-24">
         <Container>

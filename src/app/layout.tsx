@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${company.name}`,
   },
   description:
-    "Excavation, demolition, site prep and hauling in Seattle, Tacoma, Everett and Olympia. Tell Stan about the site and get a free quote.",
+    "Heavy civil contractor for demolition, earthwork, utilities and site development. Public and commercial projects across Western Washington.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

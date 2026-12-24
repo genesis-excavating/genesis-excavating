@@ -7,8 +7,9 @@ Marketing site for an excavation and demolition contractor based at
 8445 1st Ave S, Seattle WA, working the I-5 corridor from Olympia to Everett
 (Thurston, Pierce, King, Snohomish counties).
 Phone: (253) 232-8481. Domain: genesisexcavating.com.
-Audience: general contractors, developers, and property owners who need a bid.
-Primary job: get a bid request in. No backend, no CMS, no auth.
+Audience: public agencies, municipalities, utility districts, general
+contractors and developers — public and commercial work, not homeowners.
+Primary job: get a project inquiry in. Every call to action reads "Contact us". No backend, no CMS, no auth.
 
 ## Stack
 - Next.js App Router, TypeScript, deployed on Vercel
@@ -104,7 +105,9 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
 
 ## Honesty constraints — these are not style preferences
 - NO licence number, UBI, insurance carrier, equipment list, crew size, or
-  years in business anywhere on the site. We do not have them. The one exception
+  years in business anywhere on the site. We do not have them. The owner has
+  confirmed "experienced crews" and "company-owned fleet" in general terms;
+  keep them general, with no counts or dates. The one exception
   is the plain line "Licensed, bonded & insured" in the homepage trust strip,
   which is Stan's own claim from his machine decal. Write copy that
   never depends on a number we cannot verify.
@@ -167,7 +170,7 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
 ## Phone number — one page only
 The number appears on /contact and nowhere else on the site. Not in the header,
 not in the footer, not in a CTA, not in a meta description, not on the OG card.
-Every call to action on every other page is the orange "Get a free quote" button
+Every call to action on every other page is the orange "Contact us" button
 pointing at /contact, including the mobile sticky bar.
 
 The one exception is `LocalBusinessSchema`, which keeps `telephone` — that is
@@ -176,7 +179,9 @@ there. `PhoneLink` still exists and is still a `tel:` link; it is just only
 rendered from /contact.
 
 ## Copy voice
-Plain, direct, competent. This trade is unglamorous and the writing should be too.
+Professional heavy civil contractor, in the register of earthworksolutions.com
+(the owner's reference): written for agencies and GCs, not homeowners. Never copy
+that site's wording; write our own. Plain, direct, competent.
 No "solutions," no "leveraging," no "excellence." Short sentences. Real numbers
 with real units. Active voice: "We clear the site," not "site clearing is provided."
 
@@ -202,7 +207,7 @@ with real units. Active voice: "We clear the site," not "site clearing is provid
 - Visible keyboard focus on every interactive element
 - Real alt text on every image
 - Lighthouse performance and accessibility both 90+
-- Sticky "Get a free quote" button on mobile, every route except / and /contact. It
+- Sticky "Contact us" button on mobile, every route except / and /contact. It
   hides while any `data-quote-anchor` (a `CallToAction`) is on screen, so no
   screen ever carries two quote buttons. New CTAs get that attribute for free
   by going through `CallToAction` rather than a bare `Button`.

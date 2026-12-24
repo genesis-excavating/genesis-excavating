@@ -24,15 +24,15 @@ export default function ServiceAreasPage() {
           </h1>
           <div className="mt-10">
             <p className="type-body measure text-lg text-chalk/85">
-              We work the towns and cities either side of I-5, from Marysville
-              in the north down to Olympia. Every one of them below has its own
-              page, because the ground and the access change enough between them
-              to be worth saying out loud.
+              Genesis delivers public and commercial projects across the I-5
+              corridor, from Marysville in the north to Olympia in the south.
+              Each city below has its own page covering the ground conditions
+              and site access we plan around there.
             </p>
             <p className="type-body measure mt-5 text-chalk/80">
-              Distance matters on this kind of work. Getting a machine to a site
-              and back is a real cost, and it is the reason we would rather be
-              honest about where we are useful than claim the whole state.
+              We build where we live and work. Every project we deliver, from a
+              utility extension to a full site development, is an investment in
+              the safety and long-term growth of the communities we serve.
             </p>
             <p className="type-body mt-6 text-sm text-aggregate">
               {company.serviceArea.counties.map((c) => `${c} County`).join(", ")}.

@@ -114,7 +114,7 @@ export function StickyQuoteBar() {
           className="flex w-full items-center justify-center bg-orange px-6 py-3.5 text-soil-deep active:bg-iron active:text-chalk"
         >
           <span className="type-figure text-base uppercase tracking-wide">
-            Get a free quote
+            Contact us
           </span>
         </Link>
       </div>
