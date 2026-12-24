@@ -10,7 +10,7 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Demolition, excavation and earthwork, site preparation, underground utilities, trucking and hauling across Seattle, Tacoma, Everett and Olympia.",
+    "Heavy civil services for public and commercial projects: demolition, mass excavation and grading, site development, utility installation and trucking in Western Washington.",
 };
 
 export default function ServicesPage() {
@@ -19,10 +19,11 @@ export default function ServicesPage() {
       <Stratum tone="deep" cut={false} className="pb-20 pt-16">
         <Container>
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
-            What we do
+            Our services
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/80">
-            From clearing raw ground through to hauling the last of it away.
+            Comprehensive heavy civil and site construction for public agencies,
+            municipalities, general contractors and developers.
           </p>
         </Container>
       </Stratum>

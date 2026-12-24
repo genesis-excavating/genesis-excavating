@@ -38,6 +38,7 @@ export default function AboutPage() {
           <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
             {about.expect.heading}
           </h2>
+          <p className="type-body measure mt-5 text-chalk/80">{about.expect.intro}</p>
           <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
             {about.expect.items.map((item) => (
               <li key={item.title} className="border-t border-chalk/15 pt-6">

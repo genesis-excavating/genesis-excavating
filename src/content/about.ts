@@ -1,41 +1,40 @@
 import type { MediaKey } from "./media";
 
 /**
- * About page copy.
- *
- * No founding date, crew size, equipment list or job history — none of it is
- * confirmed. Nothing that sells the company as small or new, and no "based in"
- * line: the address lives on /contact only. What this page sells is what it is
- * like to hire us, which the reviews back up: quick replies, plans read
- * properly, a site left ready for the next trade.
+ * About page copy, written for public agencies, municipalities, general
+ * contractors and developers. Owner-confirmed claims only: experienced crews,
+ * company-owned fleet, licensed, bonded and insured. No specific counts or
+ * dates unless the owner supplies them.
  */
 
 export const about = {
   metaTitle: "About Genesis Excavation & Demolition",
   metaDescription:
-    "About Genesis Excavation & Demolition: excavation, demolition, site preparation and hauling for contractors and property owners from Everett to Olympia.",
+    "Genesis Excavation & Demolition is a heavy civil contractor delivering demolition, earthwork, utilities and site development for public and commercial clients in Western Washington.",
 
   hero: {
     headline: "About us",
-    sub: "Genesis Excavation & Demolition handles excavation, demolition, site preparation and hauling for contractors, developers and property owners from Everett to Olympia.",
+    sub: "Genesis Excavation & Demolition is a heavy civil contractor serving public agencies, municipalities, general contractors and developers across Western Washington.",
   },
 
   photo: "dozerMound" as MediaKey,
 
   expect: {
-    heading: "Why clients hire us",
+    heading: "Experience you can rely on",
+    intro:
+      "We take on demanding site work that calls for planning, precision and accountability. Our crews bring experience across demolition, earthwork, utilities and site development, and the equipment to deliver it is our own.",
     items: [
       {
-        title: "Responsive",
-        body: "Send us the site and you get a reply, not a voicemail loop. If it is not work we should take on, we say so straight away so you can move on.",
+        title: "Safety first",
+        body: "Every site runs to WISHA and OSHA standards, with trench protection, traffic control and daily safety briefings built into the work rather than added on.",
       },
       {
-        title: "Built to plan",
-        body: "Footings, pads and trenches go in at the dimensions and grades on the drawings, so the inspection is a formality and nobody pays for fill to put back what was over-dug.",
+        title: "Built to specification",
+        body: "Grades, compaction and utility installation are delivered to the plans and specifications, ready for testing, inspection and owner acceptance.",
       },
       {
-        title: "Clean handover",
-        body: "Debris hauled, backfill compacted, erosion control in place. The next trade starts on ground they can build on, not on our cleanup.",
+        title: "Accountable delivery",
+        body: "Clear schedules, direct communication with project managers and superintendents, and a site handed over clean and ready for the next phase.",
       },
     ],
   },
@@ -44,25 +43,25 @@ export const about = {
     heading: "Our process",
     steps: [
       {
-        step: "Contact us",
-        body: "Tell us where the site is and what has to happen to it. A few photos help. If it is not our kind of job, we tell you then rather than after a week of waiting.",
+        step: "Project review",
+        body: "We review the plans, specifications, geotechnical reports and bid documents, and walk the site, so our scope and price reflect the actual conditions.",
       },
       {
-        step: "Site visit",
-        body: "Ground around Puget Sound changes over short distances, and access decides more of the price than square footage does. Seeing it first means pricing it once.",
+        step: "Bid and pre-construction",
+        body: "You receive a clear written bid with inclusions, exclusions and schedule. After award we handle submittals, permits and coordination with the owner and other trades.",
       },
       {
-        step: "Written quote",
-        body: "What is included and what is not. The things that usually become change orders — stumps, buried debris, unexpected depth — are called out up front.",
+        step: "Execution",
+        body: "Erosion control first, then the work in the right sequence with our own crews and equipment, managed to the project schedule.",
       },
       {
-        step: "The work",
-        body: "Erosion control first, the dig in the right order, backfill compacted rather than pushed back in, and the site left clean.",
+        step: "Closeout",
+        body: "Testing, inspection support and documentation through acceptance, with the site left clean and ready for the next phase of construction.",
       },
     ],
   },
 
   cta: {
-    heading: "Request a quote",
+    heading: "Ready to work with us?",
   },
 } as const;

@@ -48,7 +48,7 @@ export const cities: City[] = [
     name: "Seattle",
     county: "King County",
     blurb:
-      "Seattle is the ground we know best, and close enough to everything else we cover that we can look at a site before quoting it rather than pricing off a drawing.",
+      "Seattle is the ground we know best, and close enough to everything else we cover that we walk a site before bidding it rather than pricing off a drawing.",
     ground: [
       "Most of the city sits on glacial till — dense, compacted ground that takes a clean vertical face and is hard digging. The Duwamish valley below us is the opposite: soft fill and alluvium where a trench wall will not stand on its own.",
       "Seattle is a city of slopes. A lot that looks flat from the street often falls away hard at the back, which changes how the machine gets in and where the spoil goes.",
@@ -85,7 +85,7 @@ export const cities: City[] = [
     photo: "gradedSite",
     metaTitle: "Excavation & Demolition in Seattle | Genesis",
     metaDescription:
-      "Excavation, demolition and site prep across Seattle. Tight urban lots, glacial till, slopes and soft valley fill. Free quotes.",
+      "Excavation, demolition and site prep across Seattle. Tight urban lots, glacial till, slopes and soft valley fill. Public and commercial projects.",
   },
   {
     slug: "tacoma",
@@ -364,7 +364,7 @@ export const cities: City[] = [
     name: "Puyallup",
     county: "Pierce County",
     blurb:
-      "Puyallup splits cleanly between the valley floor and South Hill above it, and the two need such different planning that we quote them as different kinds of job.",
+      "Puyallup splits cleanly between the valley floor and South Hill above it, and the two need such different planning that we bid them as different kinds of job.",
     ground: [
       "The valley floor is volcanic debris carried down from Rainier and then reworked by the river — deep, fine and soft. It digs fast, which is the trap: it will not hold a face, and the water table is close enough to matter on anything below a few feet.",
       "South Hill stands several hundred feet above the valley on firm till. Most new building in Puyallup happens up there, and it is ordinary, predictable digging.",

@@ -135,11 +135,11 @@ export default async function CityPage(
 
           <div className="mt-14 border-t border-chalk/15 pt-10">
             <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-              Working in {city.name}?
+              Have a project in {city.name}?
             </h2>
             <p className="type-body measure mt-4 text-chalk/80">
-              Tell us what the site is and what has to come out. We would rather
-              look at it than price it off a drawing.
+              Send us the scope, plans or bid documents. We walk the site before
+              we bid it, so the price reflects the ground.
             </p>
             <CallToAction className="mt-8" />
           </div>

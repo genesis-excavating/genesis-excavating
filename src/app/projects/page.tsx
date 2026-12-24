@@ -160,11 +160,11 @@ export default function ProjectsPage() {
           )}
           <div className={hasWork ? "" : "mt-12 border-t border-chalk/15 pt-10"}>
             <h2 className="type-display text-[clamp(1.75rem,4vw,2.5rem)]">
-              Got one of these?
+              Have a similar project?
             </h2>
             <p className="type-body measure mt-4 text-chalk/80">
-              Tell us what the site is and what has to come out. We would rather
-              look at it than price it off a drawing.
+              Send us the scope, plans or bid documents and we will get back to
+              you to discuss the work.
             </p>
             <CallToAction className="mt-8" />
           </div>

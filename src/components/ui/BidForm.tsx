@@ -50,14 +50,14 @@ type Errors = Partial<Record<keyof Values, string>>;
 
 function validate(v: Values): Errors {
   const e: Errors = {};
-  if (!v.name.trim()) e.name = "We need a name to put on the quote.";
-  if (!v.phone.trim()) e.phone = "A number we can reach you on.";
+  if (!v.name.trim()) e.name = "Please enter your name.";
+  if (!v.phone.trim()) e.phone = "Please enter a phone number.";
   else if (digitsOf(v.phone) !== 10)
     e.phone = "That is not a full 10-digit number.";
-  if (!v.email.trim()) e.email = "We need somewhere to send the quote.";
+  if (!v.email.trim()) e.email = "Please enter an email address.";
   else if (!EMAIL_RE.test(v.email.trim()))
     e.email = "That address is missing an @ or a domain.";
-  if (!v.details.trim()) e.details = "Tell us what the job is.";
+  if (!v.details.trim()) e.details = "Please tell us about the project.";
   return e;
 }
 
@@ -144,9 +144,10 @@ export function BidForm() {
   if (state === "sent") {
     return (
       <div className="border-2 border-soil-deep p-6">
-        <p className="type-display text-2xl">Got it.</p>
+        <p className="type-display text-2xl">Thank you.</p>
         <p className="type-body mt-3 text-soil-mid">
-          We will come back to you. If it is urgent, call{" "}
+          Your message has been sent and we will be in touch. For anything
+          time-sensitive, call{" "}
           <a href={company.phone.href} className="underline">
             {company.phone.display}
           </a>
@@ -237,10 +238,10 @@ export function BidForm() {
 
       <div>
         <label className={LABEL} htmlFor="work">
-          WHAT KIND OF WORK
+          TYPE OF WORK
         </label>
         <select id="work" name="work" className={`${FIELD} mt-2`}>
-          <option>Not sure yet</option>
+          <option>General inquiry</option>
           {services.map((s) => (
             <option key={s.slug}>{s.title}</option>
           ))}
@@ -249,13 +250,13 @@ export function BidForm() {
 
       <div>
         <label className={LABEL} htmlFor="details">
-          WHAT NEEDS DOING
+          PROJECT DETAILS
         </label>
         <textarea
           id="details"
           name="details"
           rows={5}
-          placeholder="Where the site is, what is on it now, what has to come out, and when you need it clear."
+          placeholder="Project name and location, scope of work, schedule, and whether you are the owner, agency or general contractor."
           value={values.details}
           onChange={(e) => set("details")(e.target.value)}
           onBlur={blur("details")}
@@ -281,7 +282,7 @@ export function BidForm() {
         disabled={state === "sending"}
         className="type-figure bg-orange px-8 py-4 text-sm uppercase tracking-wide text-soil-deep transition-colors hover:bg-iron hover:text-chalk disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {state === "sending" ? "Sending" : "Send it"}
+        {state === "sending" ? "Sending" : "Send message"}
       </button>
     </form>
   );

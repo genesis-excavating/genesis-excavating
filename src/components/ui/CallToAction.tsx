@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/Button";
  * never compete for the same tap.
  */
 export function CallToAction({
-  label = "Get a free quote",
+  label = "Contact us",
   className = "",
 }: {
   label?: string;

@@ -9,9 +9,9 @@ import { addressOneLine, company } from "@/content/company";
 import { media } from "@/content/media";
 
 export const metadata: Metadata = {
-  title: "Free quote",
+  title: "Contact us",
   description:
-    "Send the details of your site and get a free quote. Genesis Excavation & Demolition, 8445 1st Ave S, Seattle WA 98108.",
+    "Contact Genesis Excavation & Demolition about demolition, earthwork, utility and site development projects. 8445 1st Ave S, Seattle WA 98108.",
   alternates: { canonical: "/contact" },
 };
 
@@ -40,11 +40,11 @@ export default function ContactPage() {
         />
         <Container className="relative z-10 pb-14 pt-24">
           <h1 className="type-display text-[clamp(2.5rem,7vw,5rem)]">
-            Get a free quote
+            Contact us
           </h1>
           <p className="type-body measure mt-6 text-lg text-chalk/85">
-            Tell us where the site is and what has to happen to it. We will come
-            back to you with a number and what it does and does not cover.
+            Tell us about your project. Send the location, scope, schedule or
+            bid documents, and we will get back to you to discuss the work.
           </p>
         </Container>
       </section>
