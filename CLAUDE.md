@@ -92,13 +92,6 @@ control, not a reveal — the bar is reporting whether it is currently the only
 way to act, and sliding is how it says so without a layout jump. It animates on
 a first scroll, never on page load.
 
-The homepage reviews are flat bordered cards in a swipeable strip. When the
-cards do not all fit (a phone, or more reviews than fit on a desktop) it also
-slides on to the next one every 7 seconds; when they fit, nothing moves. It pauses on hover, on focus, on touch, in a background
-tab and from its own pause button, stops for good once the reader swipes, and
-never auto-advances under `prefers-reduced-motion`. It is the only thing on
-the site that moves without the reader doing something, so keep it to that band.
-
 Everything else: no entrance animation, no fade-and-slide-up on section reveal,
 no hover lift on cards. Motion only in response to a click, a tap, or a control
 changing state. Respect `prefers-reduced-motion` — both moments do.
@@ -112,16 +105,17 @@ changing state. Respect `prefers-reduced-motion` — both moments do.
   which is Stan's own claim from his machine decal. Write copy that
   never depends on a number we cannot verify.
 - There are no written-up jobs to show. Never invent a track record. Lean on scope
-  of work and service area. The one exception is customer reviews in
-  `content/reviews.ts`: real, quoted accurately, credited as on the listing,
-  linked to it, undated, and never marked up as Review/AggregateRating schema. Do NOT write copy that advertises the company as new
+  of work and service area. No reviews are shown: the Yelp reviews are from homeowners, not the
+  agencies and contractors the site is for. If agency or GC testimonials are
+  added later, quote them accurately, credit and link them, and never mark them
+  up as Review/AggregateRating schema. Do NOT write copy that advertises the company as new
   or small — that was cut; state what the work is, not how young the outfit is.
 - The word "yard" appears nowhere in site copy. The 1st Ave S address is
   published on /contact and in the LocalBusiness schema and that is all — no
   depot, no "we are based here", no distances measured from it. City distances
   use Seattle as a plain map reference instead.
 - No "You deal with Stan" section. `company.owner` is kept for the Business
-  Profile but is not rendered. Reviews that name Stan are quoted as written.
+  Profile but is not rendered.
 - Photography is Genesis's own, from Stan's Lightroom album. Alt text and
   captions describe the work, never a place: a photo is a city page's banner,
   not a claim the job was in that city, unless Stan has said where it was.
