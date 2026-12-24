@@ -111,7 +111,7 @@ export function StickyQuoteBar() {
       >
         <Link
           href="/contact"
-          className="flex w-full items-center justify-center bg-orange px-6 py-3.5 text-soil-deep active:bg-iron active:text-chalk"
+          className="flex w-full items-center justify-center bg-orange px-6 py-3.5 text-soil-deep transition-[color,background-color,border-color,translate] active:translate-y-px active:bg-iron active:text-chalk"
         >
           <span className="type-figure text-base uppercase tracking-wide">
             Contact us

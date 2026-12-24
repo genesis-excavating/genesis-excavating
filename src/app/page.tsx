@@ -134,7 +134,7 @@ export default function HomePage() {
                 <dd className="type-body">
                   <a
                     href={`mailto:${company.email}`}
-                    className="hover:underline"
+                    className="link-underline"
                   >
                     {company.email}
                   </a>

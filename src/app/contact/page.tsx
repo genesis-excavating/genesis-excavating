@@ -65,7 +65,7 @@ export default function ContactPage() {
               </address>
               <a
                 href={mapsHref}
-                className="type-body mt-2 inline-block text-sm text-soil-mid hover:underline"
+                className="type-body mt-2 inline-block text-sm text-soil-mid link-underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -78,7 +78,7 @@ export default function ContactPage() {
               <h2 className="type-figure mt-10 text-xs text-soil-mid">EMAIL</h2>
               <a
                 href={`mailto:${company.email}`}
-                className="type-body mt-2 block hover:underline"
+                className="type-body mt-2 block link-underline"
               >
                 {company.email}
               </a>

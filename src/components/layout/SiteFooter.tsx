@@ -25,7 +25,7 @@ export function SiteFooter() {
               {company.address.street}, {company.address.city},{" "}
               {company.address.state} {company.address.zip}
               <br />
-              <a href={`mailto:${company.email}`} className="hover:text-chalk hover:underline">
+              <a href={`mailto:${company.email}`} className="link-underline hover:text-chalk">
                 {company.email}
               </a>
             </address>
@@ -38,7 +38,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${company.shortName} on ${label}`}
-                  className="flex h-11 w-11 items-center justify-center text-aggregate hover:text-chalk"
+                  className="flex h-11 w-11 items-center justify-center text-aggregate transition-colors hover:text-chalk"
                 >
                   <SocialIcon network={network} className="h-5 w-5" />
                 </a>

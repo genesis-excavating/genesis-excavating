@@ -66,14 +66,14 @@ export function SiteHeader() {
 
   /** The active underline is one of orange's four permitted uses. */
   const linkCls = (href: string) =>
-    `relative py-2 type-figure text-sm uppercase tracking-wide after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:content-[''] ${
-      isActive(href) ? "after:bg-orange" : "after:bg-transparent hover:after:bg-chalk/30"
+    `relative py-2 type-figure text-sm uppercase tracking-wide after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:transition-transform after:duration-200 after:content-[''] ${
+      isActive(href) ? "after:bg-orange" : "after:scale-x-0 after:bg-chalk/40 hover:after:scale-x-100"
     }`;
 
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 bg-soil-deep text-chalk"
+      className="site-header sticky top-0 z-50 bg-soil-deep text-chalk"
     >
       <div className="mx-auto flex max-w-[1280px] items-center gap-6 px-6 py-4 md:px-12">
         <Link href="/" className="shrink-0" aria-label="Genesis Excavation and Demolition, home">
@@ -104,7 +104,7 @@ export function SiteHeader() {
                   <Link
                     key={s.slug}
                     href={`/services/${s.slug}`}
-                    className="block px-4 py-3 hover:bg-soil-mid"
+                    className="block px-4 py-3 transition-colors hover:bg-soil-mid"
                   >
                     <span className="type-figure text-sm">{s.title}</span>
                     <span className="type-body mt-1 block text-xs text-aggregate">

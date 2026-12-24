@@ -42,7 +42,7 @@ export default async function CityPage(
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
           <p className="type-figure text-xs text-aggregate">
-            <Link href="/service-areas" className="hover:underline">
+            <Link href="/service-areas" className="link-underline">
               Service locations
             </Link>
           </p>
@@ -122,7 +122,7 @@ export default async function CityPage(
               <li key={service.slug}>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="block border-t border-chalk/25 pt-4 hover:border-chalk"
+                  className="block border-t border-chalk/25 pt-4 transition-colors hover:border-chalk"
                 >
                   <span className="type-display text-xl">{service.title}</span>
                   <span className="type-body mt-2 block text-sm text-aggregate">

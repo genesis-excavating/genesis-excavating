@@ -11,10 +11,11 @@ import type { ReactNode } from "react";
  */
 
 const BASE =
-  "inline-flex items-center justify-center px-6 py-3 type-figure text-sm uppercase tracking-wide transition-colors";
+  "inline-flex items-center justify-center px-6 py-3 type-figure text-sm uppercase tracking-wide transition-[color,background-color,border-color,translate] active:translate-y-px";
 
 const VARIANT = {
-  primary: "bg-orange text-soil-deep hover:bg-iron hover:text-chalk",
+  primary:
+    "bg-orange text-soil-deep hover:bg-iron hover:text-chalk active:bg-iron active:text-chalk",
   ghost:
     "border border-current/40 hover:border-current hover:bg-current/10",
 } as const;

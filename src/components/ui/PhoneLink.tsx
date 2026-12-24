@@ -8,7 +8,7 @@ export function PhoneLink({ className = "" }: { className?: string }) {
   return (
     <a
       href={company.phone.href}
-      className={`type-figure whitespace-nowrap hover:underline underline-offset-4 ${className}`}
+      className={`type-figure whitespace-nowrap link-underline underline-offset-4 ${className}`}
     >
       {company.phone.display}
     </a>

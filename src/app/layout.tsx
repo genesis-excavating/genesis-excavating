@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 import { company } from "@/content/company";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { PageFade } from "@/components/layout/PageFade";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { StickyQuoteBar } from "@/components/layout/StickyQuoteBar";
 import { LocalBusinessSchema } from "@/components/LocalBusinessSchema";
@@ -31,10 +32,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={archivo.variable}>
+    // data-scroll-behavior: page changes jump to the top instead of smooth
+    // scrolling there, which would fight the page fade.
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         <SiteHeader />
-        {children}
+        <PageFade>{children}</PageFade>
         <SiteFooter />
         <StickyQuoteBar />
         <LocalBusinessSchema />

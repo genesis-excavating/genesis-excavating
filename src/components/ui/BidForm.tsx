@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { company } from "@/content/company";
 import { services } from "@/content/services";
@@ -20,7 +20,7 @@ import { services } from "@/content/services";
  */
 
 const FIELD =
-  "w-full rounded-[2px] border border-soil-deep/25 bg-chalk px-4 py-3 type-body text-soil-deep placeholder:text-soil-mid/50 focus:border-soil-deep focus:outline-2 focus:outline-offset-2 focus:outline-soil-deep";
+  "w-full rounded-[2px] border border-soil-deep/25 bg-chalk px-4 py-3 type-body text-soil-deep placeholder:text-soil-mid/50 transition-[border-color] focus:border-soil-deep focus:outline-2 focus:outline-offset-2 focus:outline-soil-deep";
 
 const FIELD_BAD = "border-iron focus:border-iron focus:outline-iron";
 
@@ -90,6 +90,15 @@ export function BidForm() {
     {},
   );
 
+  /**
+   * The form unmounts on success, which would drop keyboard focus and leave a
+   * screen reader silent. Moving focus to the thank-you panel fixes both.
+   */
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state === "sent") sentRef.current?.focus();
+  }, [state]);
+
   const set = (key: keyof Values) => (raw: string) => {
     const next = { ...values, [key]: key === "phone" ? formatPhone(raw) : raw };
     setValues(next);
@@ -143,7 +152,11 @@ export function BidForm() {
 
   if (state === "sent") {
     return (
-      <div className="border-2 border-soil-deep p-6">
+      <div
+        ref={sentRef}
+        tabIndex={-1}
+        className="scroll-mt-32 border-2 border-soil-deep p-6 transition-opacity duration-200 starting:opacity-0"
+      >
         <p className="type-display text-2xl">Thank you.</p>
         <p className="type-body mt-3 text-soil-mid">
           Your message has been sent and we will be in touch. For anything
@@ -268,7 +281,7 @@ export function BidForm() {
       </div>
 
       {state === "error" && (
-        <p className="type-body text-iron" role="alert">
+        <p className="type-body text-iron transition-opacity duration-200 starting:opacity-0" role="alert">
           {message ?? "Your message did not send."} Email{" "}
           <a href={`mailto:${company.email}`} className="underline">
             {company.email}
@@ -280,10 +293,28 @@ export function BidForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="type-figure bg-orange px-8 py-4 text-sm uppercase tracking-wide text-soil-deep transition-colors hover:bg-iron hover:text-chalk disabled:cursor-not-allowed disabled:opacity-50"
+        className="type-figure min-w-44 bg-orange px-8 py-4 text-sm uppercase tracking-wide text-soil-deep transition-[color,background-color,border-color,translate] active:translate-y-px hover:bg-iron hover:text-chalk active:bg-iron active:text-chalk disabled:pointer-events-none"
       >
-        {state === "sending" ? "Sending" : "Send message"}
+        {state === "sending" ? (
+          <span className="inline-flex items-center gap-2">
+            Sending
+            <span aria-hidden="true" className="inline-flex gap-1">
+              {[0, 150, 300].map((delay) => (
+                <span
+                  key={delay}
+                  className="h-1 w-1 animate-sending bg-current"
+                  style={{ animationDelay: `${delay}ms` }}
+                />
+              ))}
+            </span>
+          </span>
+        ) : (
+          "Send message"
+        )}
       </button>
+      <p role="status" className="sr-only">
+        {state === "sending" ? "Sending your message" : ""}
+      </p>
     </form>
   );
 }

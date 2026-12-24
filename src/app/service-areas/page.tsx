@@ -60,7 +60,7 @@ export default function ServiceAreasPage() {
                   className="group grid gap-3 py-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-10"
                 >
                   <div>
-                    <h2 className="type-display text-2xl group-hover:underline underline-offset-8 md:text-3xl">
+                    <h2 className="type-display text-2xl link-underline underline-offset-8 md:text-3xl">
                       {city.name}
                     </h2>
                     <p className="type-figure mt-1 text-xs text-soil-mid">

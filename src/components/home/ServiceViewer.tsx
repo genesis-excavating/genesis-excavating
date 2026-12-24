@@ -14,7 +14,8 @@ type Item = { slug: string; title: string; blurb: string; items: string[]; photo
  * wall of copy.
  *
  * Desktop: hovering or focusing a row makes it active and swaps the photo.
- * The swap is instant — a control changing state, not a reveal, so no fade.
+ * The new photo fades in over the old one — a control changing state, not a
+ * reveal.
  * Phone and tablet: there is no hover, so every row carries its own photo strip and the
  * big viewer is not rendered.
  */
@@ -37,7 +38,7 @@ export function ServiceViewer({ services }: { services: Item[] }) {
                 href={`/services/${s.slug}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`group grid grid-cols-[3rem_1fr] gap-x-2 py-6 lg:py-5 lg:pl-4 lg:border-l-2 ${
+                className={`group grid grid-cols-[3rem_1fr] gap-x-2 py-6 lg:py-5 lg:pl-4 lg:border-l-2 transition-colors ${
                   on ? "lg:border-chalk" : "lg:border-transparent"
                 }`}
               >
@@ -48,7 +49,7 @@ export function ServiceViewer({ services }: { services: Item[] }) {
                   <span
                     className={`type-display block text-2xl lg:text-[1.75rem] ${
                       on ? "" : "lg:text-chalk/65"
-                    } group-hover:underline underline-offset-8`}
+                    } link-underline underline-offset-8`}
                   >
                     {s.title}
                   </span>
@@ -64,7 +65,9 @@ export function ServiceViewer({ services }: { services: Item[] }) {
 
       {/* Desktop: all five photos are stacked and loaded up front; the active
           one is shown and the rest hidden. Swapping a src on hover would show
-          an empty box while the next image loaded. The switch is instant. */}
+          an empty box while the next image loaded. The active photo fades in
+          on top; the outgoing one waits underneath until that is done, so
+          the pair never dips to the background. */}
       <div className="hidden lg:block">
         <div className="sticky top-28">
           <div className="relative h-[30rem]">
@@ -72,7 +75,11 @@ export function ServiceViewer({ services }: { services: Item[] }) {
               <div
                 key={s.slug}
                 aria-hidden={i !== active}
-                className={`absolute inset-0 ${i === active ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 ${
+                  i === active
+                    ? "z-10 opacity-100 transition-opacity duration-200"
+                    : "opacity-0 transition-opacity delay-200 duration-0"
+                }`}
               >
                 <SitePhoto photo={s.photo} sizes="55vw" className="h-full w-full" />
               </div>

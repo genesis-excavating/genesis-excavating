@@ -92,9 +92,19 @@ control, not a reveal — the bar is reporting whether it is currently the only
 way to act, and sliding is how it says so without a layout jump. It animates on
 a first scroll, never on page load.
 
+Page changes fade: the new page fades in over the old in 180ms (`PageFade`,
+native view transitions). The header is its own layer and never fades. Nothing
+slides, and nothing fades on first load.
+
+Small feedback, 200ms or less: buttons press down 1px, the nav underline draws
+in from the left, link underlines fade in (`link-underline`), the homepage
+service photo crossfades, and the form shows a sending state and fades in its
+thank-you. Animate only opacity, transform and colour, never the focus ring.
+
 Everything else: no entrance animation, no fade-and-slide-up on section reveal,
-no hover lift on cards. Motion only in response to a click, a tap, or a control
-changing state. Respect `prefers-reduced-motion` — both moments do.
+no hover lift on cards, nothing on the hero. Motion only in response to a click,
+a tap, a hover, or a control changing state. `prefers-reduced-motion` is handled
+once, globally, in `globals.css`.
 
 ## Honesty constraints — these are not style preferences
 - NO licence number, UBI, insurance carrier, equipment list, crew size, or

@@ -35,7 +35,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <Stratum tone="deep" cut={false} className="pb-16 pt-16">
         <Container>
           <p className="type-figure text-xs text-aggregate">
-            <Link href="/services" className="hover:underline">
+            <Link href="/services" className="link-underline">
               Services
             </Link>
           </p>

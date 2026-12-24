@@ -15,6 +15,16 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --radius-input: 2px;
+
+  /* Every `transition-*` utility inherits these. Quick, no overshoot. */
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-sending: sending 1.2s ease-in-out infinite;
+  @keyframes sending {
+    0%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -36,6 +46,17 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    /* Covers every transition on the site, so new ones need no guard of their
+       own. Near-zero rather than none so transitionend still fires. */
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
     }
   }
 
@@ -83,6 +104,22 @@
   letter-spacing: 0.01em;
 }
 
+/* A link whose underline fades in on hover, its own or its `group` parent's. */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  transition-property: color, text-decoration-color;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+
+  @media (hover: hover) {
+    &:hover,
+    .group:hover & {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
 /* Body copy stays readable: the brief caps line length at 70 characters. */
 @utility measure {
   max-width: 70ch;
@@ -112,7 +149,8 @@
 
 /* ---------------------------------------------------------------------------
    Motion. Exactly one orchestrated moment on the site: the strata drift as the
-   page scrolls. Everything else moves only on click or tap.
+   page scrolls. Everything else answers a click, a tap, a hover or a control
+   changing state.
 --------------------------------------------------------------------------- */
 @keyframes strata-drift {
   from {
@@ -134,5 +172,62 @@
       animation-range: cover 0% cover 100%;
       will-change: transform;
     }
+  }
+}
+
+/* Page fade. The old page holds still underneath while the new one fades in
+   over it, so there is no dip to the background halfway. See PageFade.tsx. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition {
+  /* Taps during the fade still reach the page. */
+  pointer-events: none;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+::view-transition-old(.page) {
+  animation: page-hold 180ms both;
+}
+
+/* The header is its own layer, kept above the pages and never faded. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) {
+    display: none;
   }
 }
